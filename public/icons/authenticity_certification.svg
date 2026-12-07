@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#1A1A1A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Certified Authentic Fine Jewellery Seal -->
+  <polygon points="20 16 44 16 52 24 32 48 12 24"/>
+  <line x1="12" y1="24" x2="52" y2="24"/>
+  <line x1="20" y1="16" x2="32" y2="48"/>
+  <line x1="44" y1="16" x2="32" y2="48"/>
+  <line x1="27" y1="24" x2="32" y2="16"/>
+  <line x1="37" y1="24" x2="32" y2="16"/>
+  <!-- Certification Ribbon -->
+  <path d="M26 42 L22 56 L32 50 L42 56 L38 42"/>
+</svg>

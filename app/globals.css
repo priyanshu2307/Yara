@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Palette taken from yaranewyork.com */
+:root {
+  --background: #ffffff;
+  --foreground: #0e291b; /* Yara forest green: text, buttons, dark sections */
+  --muted: #4f5a53;
+  --line: #e6dfd3;
+  --surface: #f7f1e8; /* warm cream */
+  --accent: #2f5d46; /* lighter green for eyebrows / hovers */
+  --champagne: #e5caa9; /* footer + announcement bar */
+  --gold: #b8955f; /* fine details on white */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-champagne: var(--champagne);
+  --color-gold: var(--gold);
+  /* Serif (Cormorant) for headings and product names; sans (Jost) for prices, labels and body. */
+  --font-sans: var(--font-jost);
+  --font-display: var(--font-cormorant);
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 400;
+  font-feature-settings: "lnum", "tnum"; /* level, even-width numbers for prices */
+}
+
+.prose-shop p { margin-bottom: 0.75rem; }
+.prose-shop ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.75rem; }
+
+/* Auto-scrolling image strips (components/marquee.tsx) */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 45s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+}
+
+/* Hero slider progress bars (components/hero-slider.tsx) */
+@keyframes hero-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.hero-progress { animation: hero-progress linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress { animation: none; width: 100%; }
+}
+
+/* Slow zoom so still photos sit naturally next to videos */
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+.ken-burns { animation: ken-burns 14s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns { animation: none; }
+}
+
+/* Scroll reveal: pure CSS scroll-driven animation (no JS, no hydration side effects).
+   Browsers without support simply show content as-is. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* Welcome pop-up (components/welcome-popup.tsx) */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }

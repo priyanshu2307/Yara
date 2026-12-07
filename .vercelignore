@@ -1,0 +1,3 @@
+# Raw originals are not used by the site (optimized copies live in /public)
+YARA_assets
+.next
