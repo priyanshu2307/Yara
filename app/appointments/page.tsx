@@ -36,32 +36,32 @@ export default function AppointmentsPage() {
         </p>
       }
       image={site.contactImage}
+      extra={
+        <ul className="grid gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-2">
+          {details.map((d) => (
+            <li key={d.label} className="flex gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground text-background [&_svg]:h-4 [&_svg]:w-4">
+                {d.icon}
+              </span>
+              <div>
+                <h2 className="font-display text-lg leading-tight">{d.label}</h2>
+                <p className="mt-1 whitespace-pre-line text-sm text-muted">
+                  {d.href ? (
+                    <a href={d.href} className="hover:text-accent">
+                      {d.value}
+                    </a>
+                  ) : (
+                    d.value
+                  )}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      }
     >
-      {/* Contact details */}
-      <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
-        {details.map((d) => (
-          <li key={d.label} className="flex gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
-              {d.icon}
-            </span>
-            <div>
-              <h2 className="font-display text-xl">{d.label}</h2>
-              <p className="mt-1 whitespace-pre-line text-muted">
-                {d.href ? (
-                  <a href={d.href} className="hover:text-accent">
-                    {d.value}
-                  </a>
-                ) : (
-                  d.value
-                )}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
-
       {/* Kinds of appointment */}
-      <div className="mt-20 grid gap-8 sm:grid-cols-3">
+      <div className="grid gap-8 sm:grid-cols-3">
         {kinds.map((k) => (
           <div key={k.title} className="border-t border-foreground pt-5">
             <h2 className="font-display text-2xl">{k.title}</h2>

@@ -7,12 +7,15 @@ export function ServicePage({
   title,
   intro,
   image,
+  extra,
   children,
 }: {
   eyebrow: string;
   title: ReactNode;
   intro: ReactNode;
   image: { src: string; alt: string };
+  /** Optional content under the intro (fills the top section). */
+  extra?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -22,6 +25,7 @@ export function ServicePage({
           <p className="text-xs uppercase tracking-[0.3em] text-accent">{eyebrow}</p>
           <h1 className="mt-5 font-display text-5xl leading-tight">{title}</h1>
           <div className="mt-5 max-w-md text-muted">{intro}</div>
+          {extra && <div className="mt-10">{extra}</div>}
         </SplitSection>
       </section>
       <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-10">{children}</div>

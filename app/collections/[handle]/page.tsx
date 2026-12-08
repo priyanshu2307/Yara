@@ -34,6 +34,8 @@ async function CollectionView({ params }: { params: PageProps<"/collections/[han
   // Curated edits with no matching products are hidden until Shopify has a match.
   if (!shopify && products.length === 0) notFound();
 
+  // The collection's main stone, for quick facts in the top section.
+  const mainStone = stones.find((st) => st.id === (stonesForCollection[handle] ?? [])[0]);
   const intro = (
     <>
       <Link href="/collections" className="text-xs uppercase tracking-[0.2em] text-muted hover:text-foreground">
@@ -41,6 +43,22 @@ async function CollectionView({ params }: { params: PageProps<"/collections/[han
       </Link>
       <h1 className="mt-6 font-display text-5xl leading-tight sm:text-6xl">{title}</h1>
       {blurb && <p className="mt-5 max-w-md text-muted">{blurb}</p>}
+      {mainStone && (
+        <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-8">
+          {mainStone.facts.slice(0, 4).map((f) => (
+            <div key={f.label}>
+              <dt className="text-[11px] uppercase tracking-[0.2em] text-accent">{f.label}</dt>
+              <dd className="mt-1 text-sm">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <Link
+        href="/appointments"
+        className="mt-8 inline-block border border-foreground px-8 py-3.5 text-xs uppercase tracking-[0.2em] transition hover:bg-foreground hover:text-background"
+      >
+        Book a private viewing
+      </Link>
     </>
   );
 

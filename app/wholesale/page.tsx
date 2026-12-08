@@ -72,6 +72,20 @@ export default function WholesalePage() {
           <a href="#partner" className="mt-8 inline-block bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground transition hover:bg-champagne">
             Become a partner
           </a>
+          <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-white/15 pt-8">
+            {site.stats
+              .filter((st) => st.value)
+              .slice(0, 3)
+              .map((st) => (
+                <div key={st.label}>
+                  <dt className="sr-only">{st.label}</dt>
+                  <dd>
+                    <span className="block font-display text-2xl text-champagne sm:text-3xl">{st.value}</span>
+                    <span className="mt-1 block text-[11px] uppercase tracking-[0.2em] text-white/70">{st.label}</span>
+                  </dd>
+                </div>
+              ))}
+          </dl>
         </SplitSection>
       </section>
 
@@ -100,24 +114,6 @@ export default function WholesalePage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Stats */}
-      <section data-reveal className="mt-24 bg-foreground text-background">
-        <dl className="mx-auto grid max-w-[1760px] gap-8 px-4 py-14 text-center sm:grid-cols-3 sm:px-6 lg:px-10">
-          {site.stats
-            .filter((st) => st.value)
-            .slice(0, 3)
-            .map((st) => (
-              <div key={st.label}>
-                <dt className="sr-only">{st.label}</dt>
-                <dd>
-                  <span className="block font-display text-4xl text-champagne">{st.value}</span>
-                  <span className="mt-1 block text-[11px] uppercase tracking-[0.2em] text-background/70">{st.label}</span>
-                </dd>
-              </div>
-            ))}
-        </dl>
       </section>
 
       {/* Who we work with + how it works */}

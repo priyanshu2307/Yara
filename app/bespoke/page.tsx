@@ -66,6 +66,15 @@ export default function BespokePage() {
           >
             Start your design
           </a>
+          <ul className="mt-10 grid gap-6 border-t border-white/15 pt-8 sm:grid-cols-3">
+            {promise.map((p) => (
+              <li key={p.title}>
+                <span aria-hidden className="text-champagne">✦</span>
+                <h2 className="mt-2 font-display text-lg leading-snug text-white">{p.title}</h2>
+                <p className="mt-1 text-sm text-white/70">{p.body}</p>
+              </li>
+            ))}
+          </ul>
         </SplitSection>
       </section>
 
@@ -110,19 +119,6 @@ export default function BespokePage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* Promise */}
-      <section data-reveal className="mt-24 bg-foreground text-background">
-        <div className="mx-auto grid max-w-[1760px] gap-10 px-4 py-16 text-center sm:px-6 lg:px-10 md:grid-cols-3">
-          {promise.map((p) => (
-            <div key={p.title}>
-              <span aria-hidden className="text-champagne">✦</span>
-              <h3 className="mt-3 font-display text-2xl">{p.title}</h3>
-              <p className="mt-2 text-sm text-background/70">{p.body}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Form */}

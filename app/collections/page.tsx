@@ -69,6 +69,20 @@ export default async function CollectionsPage() {
               </Link>
             ))}
           </div>
+          {curated.length > 0 && (
+            <div className="mt-10 border-t border-line pt-8">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-muted">Our edits</p>
+              <ul className="mt-4 grid max-w-lg grid-cols-2 gap-x-6 gap-y-3">
+                {curated.map((c) => (
+                  <li key={c.handle}>
+                    <Link href={`/collections/${c.handle}`} className="font-display text-xl hover:text-accent">
+                      {c.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </SplitSection>
       </section>
 
