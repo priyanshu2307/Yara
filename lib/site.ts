@@ -124,6 +124,9 @@ export const site = {
       { src: img("drive/emerald-drop-earrings"), alt: "Model wearing emerald drop earrings and an emerald riviera necklace" },
       { src: img("drive/emerald-midtown"), alt: "Emerald jewelry worn on a Midtown Manhattan terrace" },
       { src: img("drive/ruby-pearl-earring"), alt: "Ruby, diamond and pearl drop earring in profile" },
+      { src: img("yara-site/pearl-drop-earring"), alt: "Diamond and pearl drop earring worn with a cream blazer" },
+      { src: img("yara-site/diamond-tennis-bracelet"), alt: "Diamond tennis bracelet on the wrist in warm light" },
+      { src: img("yara-site/multi-gem-necklace"), alt: "Multi-gemstone necklace and ring worn with a white top" },
     ],
     eyebrow: "Yara New York",
     title: "Fine jewelry,",
@@ -134,10 +137,10 @@ export const site = {
   },
 
   categories: [
-    { title: "Rings", image: img("drive/emerald-toi-et-moi-ring"), alt: "Emerald and diamond toi et moi ring worn on the hand" },
+    { title: "Rings", image: img("yara-site/emerald-cabochon-ring-stack"), alt: "Stacked cabochon emerald rings in yellow gold worn on the hand" },
     { title: "Necklaces", image: img("drive/emerald-riviera-necklace"), alt: "Emerald riviera necklace worn with a black top" },
-    { title: "Bracelets", image: img("drive/emerald-tennis-bracelet"), alt: "Emerald and diamond tennis bracelet on the wrist" },
-    { title: "Earrings", image: img("drive/emerald-drop-earring"), alt: "Emerald and diamond drop earring" },
+    { title: "Bracelets", image: img("yara-site/diamond-pink-bracelet-stack"), alt: "Diamond and pink sapphire bracelets stacked on the wrist" },
+    { title: "Earrings", image: img("yara-site/emerald-flower-earring"), alt: "Emerald and diamond flower earring worn in profile" },
   ],
 
   trust: [
