@@ -1,3 +1,4 @@
+import { SplitSection } from "@/components/split-section";
 import Image from "next/image";
 import Link from "next/link";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -49,8 +50,8 @@ export default function BespokePage() {
   return (
     <>
       {/* Banner: text on green beside the photo, so nothing covers the jewelry */}
-      <section className="grid bg-foreground md:min-h-[70svh] md:grid-cols-2">
-        <div className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-16">
+      <section className="bg-foreground">
+        <SplitSection image={{ src: "/images/yara-site/emerald-full-look.webp", alt: "Emerald necklace, emerald rings and an emerald bracelet worn with a white top" }} preload className="py-12 md:py-16" frameClassName="">
           <p className="text-xs uppercase tracking-[0.3em] text-champagne">Bespoke</p>
           <h1 className="mt-5 font-display text-5xl leading-tight text-white sm:text-6xl">
             Designed around <em className="font-normal">your stone</em>
@@ -61,14 +62,11 @@ export default function BespokePage() {
           </p>
           <a
             href="#start"
-            className="mt-8 self-start bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground transition hover:bg-champagne"
+            className="mt-8 inline-block bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground transition hover:bg-champagne"
           >
             Start your design
           </a>
-        </div>
-        <div className="relative aspect-[4/3] md:aspect-auto">
-          <Image src="/images/yara-site/emerald-full-look.webp" alt="Emerald necklace, emerald rings and an emerald bracelet worn with a white top" fill preload sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-        </div>
+        </SplitSection>
       </section>
 
       {/* What we create */}

@@ -128,39 +128,6 @@ export const site = {
     ],
   ],
 
-  // Top of the homepage: product video + cross-fading portrait photos (see components/hero-split.tsx).
-  hero: {
-    // Clips play one after another in this order: short ~3.5s cuts (720x900, no audio, no captions).
-    videos: {
-      poster: video("hero-diamond").poster,
-      clips: [
-        { src: video("hero-diamond").src, label: "Diamond and yellow gold multi-shape bracelet turning in the light" },
-        { src: video("hero-emerald-heart").src, label: "Heart-shaped emerald and diamond halo ring above Midtown" },
-        { src: video("hero-sapphire-ring").src, label: "Oval sapphire and diamond cocktail ring over a New York street" },
-        { src: video("hero-ruby-bracelet").src, label: "Ruby and pear-shaped diamond bracelet on the wrist" },
-        { src: video("hero-emerald-earrings").src, label: "Emerald, diamond and pearl drop earrings with an emerald ring" },
-        { src: video("hero-rainbow-bracelets").src, label: "Four rainbow sapphire tennis bracelets on a green display" },
-        { src: video("hero-emerald-toi-et-moi").src, label: "Emerald and diamond toi et moi ring above the city" },
-        { src: video("hero-sapphire-bracelets").src, label: "Blue sapphire and diamond bracelets on a display tray" },
-        { src: video("hero-rainbow-earrings").src, label: "Rainbow sapphire hoop earrings held up to the light" },
-      ],
-    },
-    photos: [
-      { src: img("drive/emerald-drop-earrings"), alt: "Model wearing emerald drop earrings and an emerald riviera necklace" },
-      { src: img("drive/emerald-midtown"), alt: "Emerald jewelry worn on a Midtown Manhattan terrace" },
-      { src: img("drive/ruby-pearl-earring"), alt: "Ruby, diamond and pearl drop earring in profile" },
-      { src: img("yara-site/pearl-drop-earring"), alt: "Diamond and pearl drop earring worn with a cream blazer" },
-      { src: img("yara-site/diamond-tennis-bracelet"), alt: "Diamond tennis bracelet on the wrist in warm light" },
-      { src: img("yara-site/multi-gem-necklace"), alt: "Multi-gemstone necklace and ring worn with a white top" },
-    ],
-    eyebrow: "Yara New York",
-    title: "Fine jewelry,",
-    titleItalic: "made to be worn.",
-    body: "Emeralds, sapphires and diamonds set in gold, designed in New York.",
-    primary: { href: "/shop", label: "Shop the collection" },
-    secondary: { href: "/appointments", label: "Book an appointment" },
-  },
-
   categories: [
     { title: "Rings", image: img("yara-site/rings-hand"), alt: "Emerald and diamond rings worn on the hand" },
     { title: "Necklaces", image: img("yara-site/necklace-emerald"), alt: "Emerald riviera necklace worn with a white shirt" },

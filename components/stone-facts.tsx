@@ -1,15 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SplitSection } from "./split-section";
 import type { Stone } from "@/lib/stones";
 
 /** One stone's full guide entry: photo, story, quick facts, what to look for, care. */
 export function StoneFacts({ stone, reverse = false, shopLink = true }: { stone: Stone; reverse?: boolean; shopLink?: boolean }) {
   return (
-    <article id={stone.id} data-reveal className="grid scroll-mt-32 items-center gap-10 md:grid-cols-2 md:gap-16">
-      <div className={`relative aspect-[4/5] overflow-hidden bg-surface ${reverse ? "md:order-2" : ""}`}>
-        <Image src={stone.image} alt={stone.name} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
-      </div>
-      <div>
+    <article id={stone.id} data-reveal className="scroll-mt-32">
+      <SplitSection image={{ src: stone.image, alt: stone.name }} imageRight={reverse}>
         <p className="text-xs uppercase tracking-[0.3em] text-accent">{stone.tagline}</p>
         <h2 className="mt-4 font-display text-5xl">{stone.name}</h2>
         <p className="mt-5 text-muted">{stone.intro}</p>
@@ -42,7 +39,7 @@ export function StoneFacts({ stone, reverse = false, shopLink = true }: { stone:
             Shop {stone.name.toLowerCase()}
           </Link>
         )}
-      </div>
+      </SplitSection>
     </article>
   );
 }
