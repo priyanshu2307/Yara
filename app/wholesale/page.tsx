@@ -73,7 +73,7 @@ export default function WholesalePage() {
           </a>
         </div>
         <div className="relative aspect-[4/3] md:aspect-auto">
-          <Image src="/images/about/wholesale-emerald.webp" alt="Three-stone oval emerald ring with diamond halos in yellow gold" fill preload sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/yara-site/ring-trinity-emerald.webp" alt="Trinity emerald and diamond halo ring in yellow gold" fill preload sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 

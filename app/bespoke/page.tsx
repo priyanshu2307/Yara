@@ -13,20 +13,20 @@ const creations = [
   {
     title: "Engagement rings",
     body: "Solitaires, toi et moi and halo rings, built around a diamond or colored stone chosen just for you.",
-    image: "/images/categories/rings-stack.webp",
-    alt: "Emerald band stacked on a five-diamond band",
+    image: "/images/yara-site/ring-emerald-eternity.webp",
+    alt: "Emerald eternity band with gold links",
   },
   {
     title: "Heirloom redesigns",
     body: "Bring us a family stone and we'll give it a new setting, keeping its story and giving it a new life.",
-    image: "/images/editorial/emerald-marquise.webp",
-    alt: "Pear-shaped emerald ring with a double diamond halo",
+    image: "/images/yara-site/ring-diamond-emerald-wrap.webp",
+    alt: "Wrap ring with a row of diamonds and a row of emeralds in yellow gold",
   },
   {
     title: "One of a kind",
     body: "Statement necklaces, cocktail rings and bracelets made once, for one person.",
-    image: "/images/categories/necklaces.webp",
-    alt: "Heart-shaped emerald pendant with a diamond halo",
+    image: "/images/yara-site/emerald-necklace-close.webp",
+    alt: "Emerald riviera necklace worn close to the neck",
   },
 ];
 
@@ -67,7 +67,7 @@ export default function BespokePage() {
           </a>
         </div>
         <div className="relative aspect-[4/3] md:aspect-auto">
-          <Image src="/images/hero/emerald-window.webp" alt="Emerald drop necklace and emerald toi et moi ring worn by a sunlit window" fill preload sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/yara-site/emerald-full-look.webp" alt="Emerald necklace, emerald rings and an emerald bracelet worn with a white top" fill preload sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
 
@@ -130,7 +130,7 @@ export default function BespokePage() {
       {/* Form */}
       <section id="start" className="mx-auto grid max-w-[1760px] scroll-mt-32 gap-10 px-4 pt-24 sm:px-6 lg:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <div className="relative hidden aspect-[4/5] overflow-hidden bg-surface lg:block">
-          <Image src="/images/drive/ruby-ring-clutch.webp" alt="Ruby halo ring and diamond bracelet worn with a red clutch and white faux fur" fill sizes="35vw" className="object-cover" />
+          <Image src="/images/yara-site/custom-piece-coffee.webp" alt="Two friends over coffee wearing Yara rings and bracelets, with a Yara catalogue" fill sizes="35vw" className="object-cover" />
         </div>
         <div className="bg-surface p-6 sm:p-10">
           <p className={eyebrow}>Start a design</p>

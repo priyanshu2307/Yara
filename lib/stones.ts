@@ -19,7 +19,7 @@ export const stones: Stone[] = [
     id: "emerald",
     name: "Emerald",
     collection: "/collections/emeralds",
-    image: "/images/stones/emeralds.webp",
+    image: "/images/yara-site/ring-trinity-emerald.webp",
     tagline: "Our signature green",
     intro:
       "The green variety of beryl, prized for thousands of years. Almost every emerald carries tiny natural inclusions, known in the trade as its jardin, or garden. They are the stone's fingerprint, not a flaw.",
@@ -38,7 +38,7 @@ export const stones: Stone[] = [
     id: "ruby",
     name: "Ruby",
     collection: "/collections/rubies",
-    image: "/images/stones/rubies.webp",
+    image: "/images/yara-site/ring-ruby-cabochon.webp",
     tagline: "The king of gems",
     intro:
       "Red corundum, second only to diamond in hardness. The finest rubies show a vivid, slightly purplish red, often called pigeon's blood, and glow under daylight thanks to natural fluorescence.",
@@ -57,7 +57,7 @@ export const stones: Stone[] = [
     id: "sapphire",
     name: "Sapphire",
     collection: "/collections/aquamarine-and-sapphire",
-    image: "/images/stones/sapphire.webp",
+    image: "/images/yara-site/ring-rainbow-sapphire.webp",
     tagline: "Deep blue, worn every day",
     intro:
       "Ruby's sister stone: the same corundum, in every color except red. Blue is the classic, but sapphires also come in pink, yellow, violet and the rare peach-pink padparadscha.",

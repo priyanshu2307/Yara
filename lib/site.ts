@@ -82,25 +82,46 @@ export const site = {
       body: "See pieces in person in New York, or join us for a virtual viewing.",
       href: "/appointments",
       cta: "Book now",
-      image: img("drive/white-suit-emeralds"),
-      alt: "Emerald rings and emerald bracelet worn with a white suit",
+      image: img("yara-site/emerald-full-look"),
+      alt: "Emerald necklace, emerald rings and an emerald bracelet worn with a white top",
     },
     {
       title: "Bespoke",
       body: "Start with a stone you love and design a piece that is entirely yours.",
       href: "/bespoke",
       cta: "Start a design",
-      image: img("drive/calla-lily-ring"),
-      alt: "Pear emerald ring with a diamond swirl resting on a calla lily",
+      image: img("yara-site/custom-piece-coffee"),
+      alt: "Two friends over coffee wearing Yara rings and bracelets, with a Yara catalogue",
     },
     {
       title: "Client care",
       body: "Sizing, gifting, care and questions. Our team is here to help.",
       href: "/contact",
       cta: "Contact us",
-      image: img("drive/yara-box-ring"),
-      alt: "Emerald and diamond ring beside an open Yara New York gift box",
+      image: img("yara-site/diamond-earring-warm"),
+      alt: "Emerald-cut diamond earring worn in warm light",
     },
+  ],
+
+  // Homepage banner (components/home-banner.tsx): one list per panel, left to right.
+  // Each panel cross-fades through its photos. Panels 3 and 4 show from tablet width up.
+  banner: [
+    [
+      { src: img("yara-site/emerald-bracelet"), alt: "Emerald and diamond bracelet worn with a white top" },
+      { src: img("yara-site/emerald-cabochon-ring-stack"), alt: "Stacked cabochon emerald rings worn on the hand" },
+    ],
+    [
+      { src: img("yara-site/model-pearl-pendant"), alt: "Model wearing a pearl and gemstone pendant with diamond earrings" },
+      { src: img("yara-site/emerald-flower-earring"), alt: "Emerald and diamond flower earring worn in profile" },
+    ],
+    [
+      { src: img("yara-site/diamond-tennis-bracelet"), alt: "Diamond tennis bracelet on the wrist" },
+      { src: img("yara-site/diamond-pink-bracelet-stack"), alt: "Diamond and pink sapphire bracelets stacked on the wrist" },
+    ],
+    [
+      { src: img("yara-site/emerald-drop-necklace-hands"), alt: "Emerald drop necklace worn with emerald rings" },
+      { src: img("yara-site/multi-gem-necklace"), alt: "Multi-gemstone necklace and ring worn with a white top" },
+    ],
   ],
 
   // Top of the homepage: product video + cross-fading portrait photos (see components/hero-split.tsx).
@@ -137,10 +158,10 @@ export const site = {
   },
 
   categories: [
-    { title: "Rings", image: img("yara-site/emerald-cabochon-ring-stack"), alt: "Stacked cabochon emerald rings in yellow gold worn on the hand" },
-    { title: "Necklaces", image: img("drive/emerald-riviera-necklace"), alt: "Emerald riviera necklace worn with a black top" },
-    { title: "Bracelets", image: img("yara-site/diamond-pink-bracelet-stack"), alt: "Diamond and pink sapphire bracelets stacked on the wrist" },
-    { title: "Earrings", image: img("yara-site/emerald-flower-earring"), alt: "Emerald and diamond flower earring worn in profile" },
+    { title: "Rings", image: img("yara-site/rings-hand"), alt: "Emerald and diamond rings worn on the hand" },
+    { title: "Necklaces", image: img("yara-site/necklace-emerald"), alt: "Emerald riviera necklace worn with a white shirt" },
+    { title: "Bracelets", image: img("yara-site/bracelets-tennis"), alt: "Diamond tennis bracelet on the wrist" },
+    { title: "Earrings", image: img("yara-site/earrings-rainbow"), alt: "Rainbow sapphire hoop earring worn in profile" },
   ],
 
   trust: [
@@ -180,8 +201,8 @@ export const site = {
       title: "Emeralds",
       blurb: "Our signature stone: Colombian and Zambian emeralds set in yellow gold.",
       query: "emerald",
-      image: img("stones/emeralds"),
-      alt: "Three-stone oval emerald ring with diamond halos in yellow gold",
+      image: img("yara-site/ring-trinity-emerald"),
+      alt: "Trinity emerald and diamond halo ring in yellow gold",
     },
     {
       handle: "rubies",
@@ -189,8 +210,8 @@ export const site = {
       title: "Rubies",
       blurb: "Pigeon-blood reds in pear, oval and cushion cuts.",
       query: "ruby",
-      image: img("stones/rubies"),
-      alt: "Pear-cut ruby ring with diamond halo",
+      image: img("yara-site/ring-ruby-cabochon"),
+      alt: "Cabochon ruby ring with a diamond bar in yellow gold",
     },
     {
       handle: "aquamarine-and-sapphire",
@@ -214,22 +235,22 @@ export const site = {
       title: "Toi et Moi",
       blurb: "Two stones, one ring. Our most-gifted design.",
       query: "toi et moi",
-      image: img("stones/toi-et-moi"),
-      alt: "Yellow diamond and emerald toi et moi ring",
+      image: img("yara-site/ring-toi-et-moi"),
+      alt: "Emerald and diamond toi et moi open ring in yellow gold",
     },
     {
       handle: "statement",
       title: "Statement Pieces",
       blurb: "One-of-a-kind pendants and cocktail rings, made to be noticed.",
       query: "pendant OR cocktail",
-      image: img("stones/statement"),
-      alt: "Sculptural gold pendant set with a dark green gemstone",
+      image: img("yara-site/ring-three-stone"),
+      alt: "Three-stone ring with two emeralds and a yellow diamond in yellow gold",
     },
   ],
 
   collectionsHero: {
-    src: img("collections/bracelet-stack"),
-    alt: "Emerald, sapphire and diamond bracelets stacked on a lucite stand",
+    src: img("yara-site/pink-bracelet"),
+    alt: "Pink sapphire and diamond bracelet worn with a white top",
   },
 
   lookbook: [
@@ -246,17 +267,17 @@ export const site = {
   ],
 
   contactImage: {
-    src: img("editorial/emerald-marquise"),
-    alt: "Pear-shaped emerald ring with a double diamond halo",
+    src: img("yara-site/diamond-earring"),
+    alt: "Emerald-cut diamond earring worn in profile",
   },
 
   // "Behind the piece" section: sketch card, then the finished jewel (homepage + Bespoke).
-  sketchImage: { src: img("drive/flower-emerald-ring"), alt: "Pear-shaped emerald ring with a diamond halo resting on a pink flower" },
+  sketchImage: { src: img("yara-site/ring-emerald-rose-gold"), alt: "Three emeralds set in a rose gold bar ring" },
   sketchVideo: { ...video("sketch-to-jewel"), label: "Hand-drawn sketches of Yara rings, necklaces and bracelets shown beside the finished pieces being worn" },
 
   editorial: {
-    src: img("drive/emerald-set"),
-    alt: "Emerald drop necklace worn with emerald and diamond rings",
+    src: img("yara-site/bracelets-two-wrists"),
+    alt: "Emerald, sapphire and diamond bracelets worn on two wrists",
   },
 
   lifestyle: [
@@ -295,7 +316,7 @@ export const site = {
 
   about: {
     team: { src: img("about/team"), alt: "The Yara team at their jewelry show booth" },
-    tray: { src: img("about/sourcing-ruby"), alt: "Pear-cut ruby ring with a diamond halo in gold" },
-    showcase: { src: img("about/partners-aquamarine"), alt: "Trillion aquamarine ring with a diamond swirl in white gold" },
+    tray: { src: img("yara-site/ruby-bracelet"), alt: "Ruby and diamond bracelet on the wrist" },
+    showcase: { src: img("yara-site/pink-bracelet-wrist"), alt: "Pink sapphire tennis bracelet on the wrist" },
   },
 };

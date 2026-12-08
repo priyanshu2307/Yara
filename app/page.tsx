@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Carousel } from "@/components/carousel";
+import { HomeBanner } from "@/components/home-banner";
 import { QuickPicks } from "@/components/quick-picks";
 import { InstagramFeed } from "@/components/instagram-feed";
 import { Reviews } from "@/components/reviews";
@@ -50,20 +51,8 @@ export default async function HomePage() {
   const liveEdits = new Set(curated.map((c) => `/collections/${c.handle}`));
   return (
     <>
-      {/* Full-width animated banner, as on yaranewyork.com. Served as-is so the animation is kept. */}
-      <section aria-label="Yara New York">
-        <h1 className="sr-only">Yara New York: fine jewelry, made to be worn</h1>
-        <Image
-          src="/images/yara-site/home-banner.webp"
-          alt="Yara New York jewelry worn: emerald rings, diamond bracelets and drop earrings"
-          width={960}
-          height={400}
-          unoptimized
-          loading="eager"
-          fetchPriority="high"
-          className="block h-auto w-full"
-        />
-      </section>
+      {/* Full-width photo banner, as on yaranewyork.com (photos in lib/site.ts → banner). */}
+      <HomeBanner panels={site.banner} />
       <QuickPicks />
 
 

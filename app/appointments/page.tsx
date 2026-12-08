@@ -20,7 +20,7 @@ export default function AppointmentsPage() {
         </>
       }
       intro={<p>Private appointments in New York or by video. Unhurried, personal, and with no obligation.</p>}
-      image={{ src: "/images/model/ruby-riviera-hd.webp", alt: "Ruby riviera necklace worn with a white blazer" }}
+      image={{ src: "/images/yara-site/model-pearl-pendant.webp", alt: "Model wearing a pearl and gemstone pendant with diamond earrings" }}
     >
       <div className="grid gap-8 sm:grid-cols-3">
         {kinds.map((k) => (
