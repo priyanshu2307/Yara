@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Hide the "N" dev badge (dev-only; never shown on the live site).
   devIndicators: false,
+  // Dev only: lets phones/tablets on the same Wi-Fi open the local dev server (e.g. http://192.168.x.x:3000).
+  allowedDevOrigins: ["192.168.*.*"],
   // Contact details now live on the appointments page.
   redirects: async () => [{ source: "/contact", destination: "/appointments", permanent: true }],
   cacheComponents: true,
