@@ -51,7 +51,6 @@ const house = [
   { href: "/bespoke", label: "Bespoke" },
   { href: "/wholesale", label: "Wholesale" },
   { href: "/appointments", label: "Book an appointment" },
-  { href: "/contact", label: "Contact" },
 ];
 
 const navLink = "py-7 transition hover:text-champagne";

@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 const shopId = process.env.NEXT_PUBLIC_SHOPIFY_SHOP_ID;
-const partnerLogin = shopId ? `https://shopify.com/${shopId}/account` : "/contact";
+const partnerLogin = shopId ? `https://shopify.com/${shopId}/account` : "/appointments";
 
 const eyebrow = "text-xs uppercase tracking-[0.3em] text-accent";
 

@@ -96,8 +96,8 @@ export const site = {
     {
       title: "Client care",
       body: "Sizing, gifting, care and questions. Our team is here to help.",
-      href: "/contact",
-      cta: "Contact us",
+      href: "/appointments",
+      cta: "Get in touch",
       image: img("yara-site/diamond-earring-warm"),
       alt: "Emerald-cut diamond earring worn in warm light",
     },

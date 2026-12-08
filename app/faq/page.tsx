@@ -12,7 +12,7 @@ export default function FaqPage() {
       items: [
         { q: "How much is shipping?", a: "Nothing. Every order ships with complimentary overnight FedEx insured delivery." },
         { q: "When will my order ship?", a: "Ready-stock pieces ship promptly from New York, and you'll get a FedEx tracking number by email. Bespoke pieces ship once complete." },
-        { q: "Do you ship internationally?", a: <>Please <Link href="/contact">contact us</Link> and we&apos;ll confirm options and any duties for your country.</> },
+        { q: "Do you ship internationally?", a: <>Please <Link href="/appointments">contact us</Link> and we&apos;ll confirm options and any duties for your country.</> },
         { q: "Is my order insured?", a: "Yes, fully insured from our New York showroom until it's signed for at your door." },
       ],
     },

@@ -33,7 +33,7 @@ export default function DeliveryReturnsPage() {
 
       <h3>International orders</h3>
       <p>
-        For delivery outside the United States, please <Link href="/contact">contact us</Link> and we&apos;ll
+        For delivery outside the United States, please <Link href="/appointments">contact us</Link> and we&apos;ll
         confirm options, timing and any duties for your destination.
       </p>
 
