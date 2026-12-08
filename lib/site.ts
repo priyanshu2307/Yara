@@ -27,7 +27,7 @@ export const site = {
 
   // From yaranewyork.com/contact. Empty values hide the matching button/link automatically.
   contact: {
-    email: "info@yaranewyork.com",
+    email: "sales@yaranewyork.com",
     phone: "+1 (212) 537 6803",
     whatsapp: "12125376803", // Confirmed on WhatsApp. Digits only with country code, e.g. "12125376803": shows the floating WhatsApp button
     address: ["Suite 802, 580 5th Ave", "New York, NY 10036"],
@@ -267,8 +267,8 @@ export const site = {
   ],
 
   contactImage: {
-    src: img("yara-site/diamond-earring"),
-    alt: "Emerald-cut diamond earring worn in profile",
+    src: img("yara-site/custom-piece-coffee"),
+    alt: "Two friends over coffee wearing Yara rings and bracelets, with a Yara catalogue",
   },
 
   // "Behind the piece" section: sketch card, then the finished jewel (homepage + Bespoke).
