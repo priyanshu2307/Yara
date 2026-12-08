@@ -116,8 +116,8 @@ export default function AboutPage() {
             milestones, and memories that define a life well lived.
           </p>
         </div>
-        <div className="relative aspect-[4/5] overflow-hidden bg-surface">
-          <Image src="/images/brand/emerald-necklace.webp" alt="Emerald riviera necklace worn with a white shirt" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden bg-surface md:max-w-md">
+          <Image src="/images/yara-site/necklace-emerald.webp" alt="Emerald riviera necklace worn with a white shirt" fill quality={90} sizes="(min-width: 768px) 28rem, 24rem" className="object-cover" />
         </div>
       </section>
 
