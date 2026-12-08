@@ -48,6 +48,7 @@ async function NewArrivals() {
 export default async function HomePage() {
   const [categories, curated] = await Promise.all([getActiveCategories(), getActiveCuratedCollections()]);
   const liveEdits = new Set(curated.map((c) => `/collections/${c.handle}`));
+  const liveStones = stones.filter((st) => liveEdits.has(st.collection));
   return (
     <>
       {/* Full-width photo banner, as on yaranewyork.com (photos in lib/site.ts → banner). */}
@@ -114,16 +115,23 @@ export default async function HomePage() {
           <h2 className="mt-4 font-display text-4xl">Shop by stone</h2>
           <Ornament className="mt-4" />
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-          {stones.filter((st) => liveEdits.has(st.collection)).map((st) => (
-            <li key={st.id}>
+        {/* Only stones with products are shown; the row stays full and centred whatever the count. */}
+        <ul className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
+          {liveStones.map((st) => (
+            <li
+              key={st.id}
+              className={`w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.67rem)] ${
+                liveStones.length > 4 ? "lg:w-[calc(20%-0.8rem)]" : "lg:w-[calc(25%-0.75rem)]"
+              }`}
+            >
               <Link href={st.collection} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden bg-surface">
                   <Image
                     src={st.image}
                     alt={st.name}
                     fill
-                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                    quality={90}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
                 </div>
@@ -208,7 +216,7 @@ export default async function HomePage() {
         <Ornament className="mt-4" />
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {site.services.map((s) => (
-            <Link key={s.href} href={s.href} className="group block">
+            <Link key={s.title} href={s.href} className="group block">
               <div className="relative aspect-[4/5] overflow-hidden bg-surface">
                 <Image
                   src={s.image}
