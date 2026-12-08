@@ -102,8 +102,8 @@ export const site = {
       body: "Sizing, gifting, care and questions. Our team is here to help.",
       href: "/appointments",
       cta: "Get in touch",
-      image: img("yara-site/diamond-earring-warm"),
-      alt: "Emerald-cut diamond earring worn in warm light",
+      image: img("yara-site/ruby-earring"),
+      alt: "Ruby and diamond cluster earring worn in warm light",
     },
   ],
 
@@ -112,7 +112,7 @@ export const site = {
   banner: [
     [
       { src: img("yara-site/emerald-bracelet"), alt: "Emerald and diamond bracelet worn with a white top" },
-      { src: img("yara-site/emerald-cabochon-ring-stack"), alt: "Stacked cabochon emerald rings worn on the hand" },
+      { src: img("yara-site/ruby-bracelet"), alt: "Ruby and diamond bracelet on the wrist" },
     ],
     [
       { src: img("yara-site/model-pearl-pendant"), alt: "Model wearing a pearl and gemstone pendant with diamond earrings" },
@@ -120,7 +120,7 @@ export const site = {
     ],
     [
       { src: img("yara-site/diamond-tennis-bracelet"), alt: "Diamond tennis bracelet on the wrist" },
-      { src: img("yara-site/diamond-pink-bracelet-stack"), alt: "Diamond and pink sapphire bracelets stacked on the wrist" },
+      { src: img("yara-site/pink-bracelet"), alt: "Pink sapphire and diamond bracelet worn with a white top" },
     ],
     [
       { src: img("yara-site/emerald-drop-necklace-hands"), alt: "Emerald drop necklace worn with emerald rings" },
@@ -279,10 +279,13 @@ export const site = {
   sketchImage: { src: img("yara-site/ring-emerald-rose-gold"), alt: "Three emeralds set in a rose gold bar ring" },
   sketchVideo: { ...video("sketch-to-jewel"), label: "Hand-drawn sketches of Yara rings, necklaces and bracelets shown beside the finished pieces being worn" },
 
-  editorial: {
-    src: img("yara-site/bracelets-two-wrists"),
-    alt: "Emerald, sapphire and diamond bracelets worn on two wrists",
-  },
+  // "Inspired by the energy of New York" (homepage): the three photos shown together on
+  // yaranewyork.com. Top left, top right, then bottom right.
+  editorial: [
+    { src: img("yara-site/diamond-pink-bracelet-stack"), alt: "Diamond and pink sapphire bracelets stacked on the wrist" },
+    { src: img("yara-site/emerald-cabochon-ring-stack"), alt: "Stacked cabochon emerald rings worn on the hand" },
+    { src: img("yara-site/diamond-earring-warm"), alt: "Emerald-cut diamond earring worn in warm light" },
+  ],
 
   lifestyle: [
     { src: img("lifestyle/stacked"), alt: "Stacked rainbow bracelets and gold rings" },

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Carousel } from "@/components/carousel";
+import { AutoVideo } from "@/components/auto-video";
 import { HomeBanner } from "@/components/home-banner";
 import { QuickPicks } from "@/components/quick-picks";
 import { InstagramFeed } from "@/components/instagram-feed";
@@ -15,8 +16,6 @@ import { site } from "@/lib/site";
 import { stones } from "@/lib/stones";
 
 const eyebrow = "text-xs uppercase tracking-[0.3em] text-accent";
-const btnLight =
-  "inline-block border border-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-white hover:bg-white hover:text-foreground";
 
 async function NewArrivals() {
   const products = await getProducts(12);
@@ -143,44 +142,56 @@ export default async function HomePage() {
         </p>
       </section>
 
-      {/* Editorial / story */}
-      <section data-reveal className="mt-28 grid bg-foreground text-background md:grid-cols-2">
-        <div className="relative aspect-[3/4]">
-          <Image
-            src={site.editorial.src}
-            alt={site.editorial.alt}
-            fill
-            quality={90}
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="flex flex-col justify-center px-4 py-16 sm:px-10 lg:px-20">
-          <p className="text-xs uppercase tracking-[0.3em] text-champagne">Signature collection</p>
-          <h2 className="mt-6 font-display text-4xl leading-tight sm:text-5xl">
-            Inspired by the energy of <em className="font-normal">New York</em>
-          </h2>
-          <p className="mt-6 max-w-md text-background/75">
-            Our collections bring together refined designs, exceptional diamonds, and rare color stones
-            crafted with precision and guided by generations of expertise. Each piece is created to
-            transcend trends and reflect lasting elegance.
-          </p>
-          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-background/20 pt-8">
-            {site.stats
-              .filter((st) => st.value)
-              .map((st) => (
-                <div key={st.label}>
-                  <dt className="sr-only">{st.label}</dt>
-                  <dd>
-                    <span className="block font-display text-3xl text-champagne sm:text-4xl">{st.value}</span>
-                    <span className="mt-1 block text-[11px] uppercase tracking-[0.2em] text-background/70">{st.label}</span>
-                  </dd>
-                </div>
-              ))}
-          </dl>
-          <div className="mt-10">
-            <Link href="/about" className={btnLight}>
-              About Yara
+      {/* Signature collection: compact section with the three-photo collage from yaranewyork.com */}
+      <section data-reveal className="mx-auto max-w-[1400px] px-4 pt-24 sm:px-6 lg:px-10">
+        <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+          <div className="grid grid-cols-12 gap-3">
+            {site.editorial.map((ph, n) => (
+              <div
+                key={ph.src}
+                className={`relative overflow-hidden bg-surface ${
+                  n === 0 ? "col-span-7 aspect-[4/5]" : n === 1 ? "col-span-5 aspect-[5/6] self-end" : "col-span-7 col-start-6 aspect-square"
+                }`}
+              >
+                <Image
+                  src={ph.src}
+                  alt={ph.alt}
+                  fill
+                  quality={90}
+                  sizes={n === 1 ? "(min-width: 768px) 20vw, 40vw" : "(min-width: 768px) 28vw, 58vw"}
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="max-w-lg">
+            <p className={eyebrow}>Signature collection</p>
+            <h2 className="mt-4 font-display text-4xl leading-tight">
+              Inspired by the energy of <em className="font-normal">New York</em>
+            </h2>
+            <p className="mt-5 text-muted">
+              Our collections bring together refined designs, exceptional diamonds, and rare color stones
+              crafted with precision and guided by generations of expertise. Each piece is created to
+              transcend trends and reflect lasting elegance.
+            </p>
+            <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-line pt-6">
+              {site.stats
+                .filter((st) => st.value)
+                .map((st) => (
+                  <div key={st.label}>
+                    <dt className="sr-only">{st.label}</dt>
+                    <dd>
+                      <span className="block font-display text-2xl text-accent">{st.value}</span>
+                      <span className="mt-1 block text-[11px] uppercase tracking-[0.2em] text-muted">{st.label}</span>
+                    </dd>
+                  </div>
+                ))}
+            </dl>
+            <Link
+              href="/about"
+              className="mt-8 inline-block bg-foreground px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-background hover:bg-accent"
+            >
+              Know more
             </Link>
           </div>
         </div>
@@ -218,6 +229,33 @@ export default async function HomePage() {
       </section>
 
       <InstagramFeed />
+
+      {/* "Interested in working with us?": video + call to action, as on yaranewyork.com */}
+      <section data-reveal className="mx-auto mt-24 grid max-w-[1760px] md:grid-cols-3 md:px-6 lg:px-10">
+        <div className="relative aspect-[9/16] max-h-[640px] w-full md:aspect-auto md:h-[525px] md:max-h-none">
+          <AutoVideo
+            src="/videos/working-with-us.mp4"
+            poster="/videos/posters/working-with-us.webp"
+            label="Model wearing a pearl and gemstone pendant with a ruby and diamond ring"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+        <div className="flex flex-col justify-center bg-foreground px-6 py-14 text-background sm:px-12 md:col-span-2 lg:px-20">
+          <p className="text-xs uppercase tracking-[0.3em] text-champagne">Fine jewelry for stores &amp; stories</p>
+          <h2 className="mt-5 font-display text-4xl leading-tight sm:text-5xl">Interested in working with us?</h2>
+          <p className="mt-5 max-w-md text-background/80">
+            Let&apos;s create something exceptional together. We&apos;d love to hear from you.
+          </p>
+          <div className="mt-8">
+            <Link
+              href="/wholesale"
+              className="inline-block border border-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-white hover:bg-white hover:text-foreground"
+            >
+              Connect now
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
