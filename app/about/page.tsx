@@ -101,8 +101,8 @@ export default function AboutPage() {
       </section>
 
       {/* Meaning of Yara */}
-      <section className="mx-auto mt-24 grid max-w-[1760px] items-center gap-10 px-4 sm:px-6 lg:px-10 md:grid-cols-2 md:gap-16">
-        <div>
+      <section className="mx-auto mt-24 grid max-w-[1120px] items-center gap-10 px-4 sm:px-6 md:grid-cols-[7fr_5fr] lg:gap-16">
+        <div className="max-w-xl">
           <p className={eyebrow}>The collections</p>
           <h2 className="mt-5 font-display text-4xl leading-tight">Character, confidence, effortless sophistication</h2>
           <p className="mt-5 text-muted">
@@ -116,18 +116,18 @@ export default function AboutPage() {
             milestones, and memories that define a life well lived.
           </p>
         </div>
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden bg-surface md:max-w-md">
-          <Image src="/images/yara-site/necklace-emerald.webp" alt="Emerald riviera necklace worn with a white shirt" fill quality={90} sizes="(min-width: 768px) 28rem, 24rem" className="object-cover" />
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden bg-surface md:max-w-none">
+          <Image src="/images/yara-site/necklace-emerald.webp" alt="Emerald riviera necklace worn with a white shirt" fill quality={90} sizes="(min-width: 1120px) 440px, (min-width: 768px) 40vw, 384px" className="object-cover" />
         </div>
       </section>
 
       {/* Sourcing */}
       <section className="mt-24 bg-foreground text-background">
-        <div className="mx-auto grid max-w-[1760px] items-center gap-10 px-4 py-20 sm:px-6 lg:px-10 md:grid-cols-2 md:gap-16">
-          <div className="relative aspect-[4/5] overflow-hidden md:order-2">
-            <Image src={tray.src} alt={tray.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <div className="mx-auto grid max-w-[1120px] items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-[7fr_5fr] lg:gap-16">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden md:order-2 md:max-w-none">
+            <Image src={tray.src} alt={tray.alt} fill quality={90} sizes="(min-width: 1120px) 440px, (min-width: 768px) 40vw, 384px" className="object-cover" />
           </div>
-          <div className="md:order-1">
+          <div className="max-w-xl md:order-1">
             <p className="text-xs uppercase tracking-[0.3em] text-champagne">Earned at the source</p>
             <h2 className="mt-5 font-display text-4xl leading-tight">Where New York meets India</h2>
             <p className="mt-5 text-background/75">
@@ -148,11 +148,11 @@ export default function AboutPage() {
       </section>
 
       {/* Partners */}
-      <section className="mx-auto mt-24 grid max-w-[1760px] items-center gap-10 px-4 sm:px-6 lg:px-10 md:grid-cols-2 md:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden bg-surface">
-          <Image src={showcase.src} alt={showcase.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+      <section className="mx-auto mt-24 grid max-w-[1120px] items-center gap-10 px-4 sm:px-6 md:grid-cols-[5fr_7fr] lg:gap-16">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden bg-surface md:max-w-none">
+          <Image src={showcase.src} alt={showcase.alt} fill quality={90} sizes="(min-width: 1120px) 440px, (min-width: 768px) 40vw, 384px" className="object-cover" />
         </div>
-        <div>
+        <div className="max-w-xl">
           <p className={eyebrow}>Fine jewelry for stores &amp; stories</p>
           <h2 className="mt-5 font-display text-4xl leading-tight">What you get as a Yara partner</h2>
           <ul className="mt-6 space-y-3">
