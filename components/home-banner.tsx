@@ -12,7 +12,7 @@ const STAGGER = 160; // ms between panels, so they move one after another
  * Homepage banner in the style of yaranewyork.com: portrait photos side by side, full width.
  * On load, and then every few seconds, each panel's next photo slides in over the last one,
  * panel by panel (a clean slide, no motion blur). Built from full-size photos so it stays sharp.
- * Two panels on phones, four from tablet up. Respects "reduce motion".
+ * A 2x2 grid on phones, one row of four from tablet up. Respects "reduce motion".
  */
 export function HomeBanner({ panels }: { panels: BannerPanel[] }) {
   const [step, setStep] = useState(0);
@@ -32,7 +32,7 @@ export function HomeBanner({ panels }: { panels: BannerPanel[] }) {
         return (
           <div
             key={col}
-            className={`relative aspect-[3/5] overflow-hidden md:aspect-auto ${col > 1 ? "hidden md:block" : ""}`}
+            className="relative aspect-[4/5] overflow-hidden md:aspect-auto"
           >
             {photos.map((p, n) => (
               <Image
