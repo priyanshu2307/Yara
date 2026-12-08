@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    // 90 is used for the large homepage photos (banner, categories, editorial).
+    qualities: [75, 90],
     remotePatterns: [
       { protocol: "https", hostname: "cdn.shopify.com" },
       { protocol: "https", hostname: "lh3.googleusercontent.com" },

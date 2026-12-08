@@ -45,6 +45,10 @@ export const site = {
     { name: "Jewelers Board of Trade", logo: "/images/memberships/jbt.png" },
     { name: "Diamond Dealers Club New York", logo: "/images/memberships/ddc.png" },
   ],
+  // Shopify products to keep off the website (by handle, the last part of the product URL).
+  // They stay in Shopify; setting a product to Draft in Shopify admin hides it as well.
+  hiddenProducts: ["3-01-heart-h-si2-gia"],
+
   // Optional external booking link (Calendly, Acuity, Shopify app…). If empty, /appointments uses the request form.
   bookingUrl: "",
 
@@ -218,7 +222,7 @@ export const site = {
       title: "Aquamarine & Sapphire",
       blurb: "Every shade of blue, from sea-glass aquamarine to deep royal sapphire.",
       query: "aquamarine OR sapphire",
-      image: img("stones/aquamarine-and-sapphire"),
+      image: img("yara-site/stone-aquamarine-and-sapphire"),
       alt: "Trillion aquamarine ring with diamond swirl",
     },
     {
@@ -227,7 +231,7 @@ export const site = {
       title: "Diamonds",
       blurb: "Tennis bracelets, solitaires and eternity bands. The forever pieces.",
       query: "diamond",
-      image: img("stones/diamonds-bangle"),
+      image: img("yara-site/stone-diamonds-bangle"),
       alt: "Diamond bracelet with marquise, pear and emerald-cut diamonds and a yellow gold row",
     },
     {

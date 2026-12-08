@@ -76,7 +76,7 @@ export const stones: Stone[] = [
     id: "aquamarine",
     name: "Aquamarine",
     collection: "/collections/aquamarine-and-sapphire",
-    image: "/images/stones/aquamarine-and-sapphire.webp",
+    image: "/images/yara-site/stone-aquamarine-and-sapphire.webp",
     tagline: "The color of the sea",
     intro:
       "Emerald's calm cousin, also a beryl. Aquamarine is usually remarkably clean, which lets larger cuts show off clear, glassy brilliance.",
@@ -95,7 +95,7 @@ export const stones: Stone[] = [
     id: "diamond",
     name: "Diamond",
     collection: "/collections/diamonds",
-    image: "/images/stones/diamonds-bangle.webp",
+    image: "/images/yara-site/stone-diamonds-bangle.webp",
     tagline: "Forever pieces",
     intro:
       "Pure carbon and the hardest natural material on earth. Our diamonds come from Mumbai, India's diamond capital, chosen for fire and brilliance as much as for grade.",
