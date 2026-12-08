@@ -23,8 +23,8 @@ export function ServicePage({
       <section className="bg-surface">
         <SplitSection image={image} preload className="py-12 md:py-16">
           <p className="text-xs uppercase tracking-[0.3em] text-accent">{eyebrow}</p>
-          <h1 className="mt-5 font-display text-5xl leading-tight">{title}</h1>
-          <div className="mt-5 max-w-md text-muted">{intro}</div>
+          <h1 className="mt-5 font-display text-5xl leading-tight lg:text-6xl">{title}</h1>
+          <div className="mt-6 max-w-lg text-lg text-muted">{intro}</div>
           {extra && <div className="mt-10">{extra}</div>}
         </SplitSection>
       </section>

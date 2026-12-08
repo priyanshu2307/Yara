@@ -37,15 +37,15 @@ export default function AppointmentsPage() {
       }
       image={site.contactImage}
       extra={
-        <ul className="grid gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-2">
+        <ul className="grid gap-x-10 gap-y-8 border-t border-line pt-10 sm:grid-cols-2">
           {details.map((d) => (
-            <li key={d.label} className="flex gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground text-background [&_svg]:h-4 [&_svg]:w-4">
+            <li key={d.label} className="flex gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-foreground text-background [&_svg]:h-5 [&_svg]:w-5">
                 {d.icon}
               </span>
               <div>
-                <h2 className="font-display text-lg leading-tight">{d.label}</h2>
-                <p className="mt-1 whitespace-pre-line text-sm text-muted">
+                <h2 className="font-display text-2xl leading-tight">{d.label}</h2>
+                <p className="mt-1.5 whitespace-pre-line text-base leading-relaxed text-muted">
                   {d.href ? (
                     <a href={d.href} className="hover:text-accent">
                       {d.value}

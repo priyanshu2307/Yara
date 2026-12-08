@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getCollections } from "@/lib/data";
 import { getActiveCategories, getActiveCuratedCollections } from "@/lib/catalog";
 import { site } from "@/lib/site";
+import { stones, stonesForCollection } from "@/lib/stones";
 import { SplitSection } from "@/components/split-section";
 
 export const metadata = { title: "Collections" };
@@ -44,6 +45,7 @@ async function ShopifyCollections() {
 export default async function CollectionsPage() {
   const [categories, curated] = await Promise.all([getActiveCategories(), getActiveCuratedCollections()]);
   const [feature, ...rest] = curated;
+  const featureStone = feature && stones.find((st) => st.id === (stonesForCollection[feature.handle] ?? [])[0]);
 
   return (
     <>
@@ -92,13 +94,36 @@ export default async function CollectionsPage() {
           <SplitSection image={{ src: feature.image, alt: feature.alt }} imageRight={false} className="py-16" frameClassName="">
             <p className="text-xs uppercase tracking-[0.3em] text-champagne">Signature</p>
             <h2 className="mt-5 font-display text-5xl">{feature.title}</h2>
-            <p className="mt-5 max-w-sm text-background/75">{feature.blurb}</p>
-            <Link
-              href={`/collections/${feature.handle}`}
-              className="mt-8 inline-block border border-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-white hover:bg-white hover:text-foreground"
-            >
-              Explore {feature.title}
-            </Link>
+            <p className="mt-5 max-w-lg text-lg text-background/85">{feature.blurb}</p>
+            {featureStone && (
+              <>
+                <p className="mt-4 max-w-lg text-background/65">{featureStone.intro}</p>
+                <dl className="mt-8 grid max-w-lg grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-8">
+                  {featureStone.facts.slice(0, 4).map((f) => (
+                    <div key={f.label}>
+                      <dt className="text-[11px] uppercase tracking-[0.2em] text-champagne">{f.label}</dt>
+                      <dd className="mt-1">{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link
+                href={`/collections/${feature.handle}`}
+                className="inline-block bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground hover:bg-champagne"
+              >
+                Explore {feature.title}
+              </Link>
+              {featureStone && (
+                <Link
+                  href={`/stones#${featureStone.id}`}
+                  className="inline-block border border-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-white hover:bg-white hover:text-foreground"
+                >
+                  Stone guide
+                </Link>
+              )}
+            </div>
           </SplitSection>
         </section>
       )}
