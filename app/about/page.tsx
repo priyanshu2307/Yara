@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SplitSection } from "@/components/split-section";
 import { site } from "@/lib/site";
 
 export const metadata = { title: "About us" };
@@ -101,8 +102,8 @@ export default function AboutPage() {
       </section>
 
       {/* Meaning of Yara */}
-      <section className="mx-auto mt-24 grid max-w-[1760px] items-center gap-10 px-4 sm:px-6 lg:px-10 md:grid-cols-2 md:gap-16">
-        <div>
+      <section className="mt-24">
+        <SplitSection image={{ src: "/images/yara-site/necklace-emerald.webp", alt: "Emerald riviera necklace worn with a white shirt" }}>
           <p className={eyebrow}>The collections</p>
           <h2 className="mt-5 font-display text-4xl leading-tight">Character, confidence, effortless sophistication</h2>
           <p className="mt-5 text-muted">
@@ -115,19 +116,12 @@ export default function AboutPage() {
             Guided by the meaning of Yara, we create jewelry that becomes part of the stories,
             milestones, and memories that define a life well lived.
           </p>
-        </div>
-        <div className="relative aspect-[4/5] overflow-hidden bg-surface">
-          <Image src="/images/brand/emerald-necklace.webp" alt="Emerald riviera necklace worn with a white shirt" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-        </div>
+        </SplitSection>
       </section>
 
       {/* Sourcing */}
       <section className="mt-24 bg-foreground text-background">
-        <div className="mx-auto grid max-w-[1760px] items-center gap-10 px-4 py-20 sm:px-6 lg:px-10 md:grid-cols-2 md:gap-16">
-          <div className="relative aspect-[4/5] overflow-hidden md:order-2">
-            <Image src={tray.src} alt={tray.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-          </div>
-          <div className="md:order-1">
+        <SplitSection image={tray} className="py-16" frameClassName="">
             <p className="text-xs uppercase tracking-[0.3em] text-champagne">Earned at the source</p>
             <h2 className="mt-5 font-display text-4xl leading-tight">Where New York meets India</h2>
             <p className="mt-5 text-background/75">
@@ -143,16 +137,12 @@ export default function AboutPage() {
             <p className="mt-6 font-display text-2xl italic text-champagne">
               Most brands cannot offer both. We are built on it.
             </p>
-          </div>
-        </div>
+        </SplitSection>
       </section>
 
       {/* Partners */}
-      <section className="mx-auto mt-24 grid max-w-[1760px] items-center gap-10 px-4 sm:px-6 lg:px-10 md:grid-cols-2 md:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden bg-surface">
-          <Image src={showcase.src} alt={showcase.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-        </div>
-        <div>
+      <section className="mt-24">
+        <SplitSection image={showcase} imageRight={false}>
           <p className={eyebrow}>Fine jewelry for stores &amp; stories</p>
           <h2 className="mt-5 font-display text-4xl leading-tight">What you get as a Yara partner</h2>
           <ul className="mt-6 space-y-3">
@@ -171,7 +161,7 @@ export default function AboutPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/contact"
+              href="/appointments"
               className="inline-block bg-foreground px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-background hover:bg-accent"
             >
               Connect now
@@ -183,7 +173,7 @@ export default function AboutPage() {
               Bespoke
             </Link>
           </div>
-        </div>
+        </SplitSection>
       </section>
 
       {/* Memberships */}

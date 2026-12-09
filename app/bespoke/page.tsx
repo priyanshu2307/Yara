@@ -1,3 +1,4 @@
+import { SplitSection } from "@/components/split-section";
 import Image from "next/image";
 import Link from "next/link";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -13,20 +14,20 @@ const creations = [
   {
     title: "Engagement rings",
     body: "Solitaires, toi et moi and halo rings, built around a diamond or colored stone chosen just for you.",
-    image: "/images/categories/rings-stack.webp",
-    alt: "Emerald band stacked on a five-diamond band",
+    image: "/images/yara-site/ring-emerald-eternity.webp",
+    alt: "Emerald eternity band with gold links",
   },
   {
     title: "Heirloom redesigns",
     body: "Bring us a family stone and we'll give it a new setting, keeping its story and giving it a new life.",
-    image: "/images/editorial/emerald-marquise.webp",
-    alt: "Pear-shaped emerald ring with a double diamond halo",
+    image: "/images/yara-site/ring-diamond-emerald-wrap.webp",
+    alt: "Wrap ring with a row of diamonds and a row of emeralds in yellow gold",
   },
   {
     title: "One of a kind",
     body: "Statement necklaces, cocktail rings and bracelets made once, for one person.",
-    image: "/images/categories/necklaces.webp",
-    alt: "Heart-shaped emerald pendant with a diamond halo",
+    image: "/images/yara-site/emerald-necklace-close.webp",
+    alt: "Emerald riviera necklace worn close to the neck",
   },
 ];
 
@@ -49,8 +50,8 @@ export default function BespokePage() {
   return (
     <>
       {/* Banner: text on green beside the photo, so nothing covers the jewelry */}
-      <section className="grid bg-foreground md:min-h-[70svh] md:grid-cols-2">
-        <div className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-16">
+      <section className="bg-foreground">
+        <SplitSection image={{ src: "/images/yara-site/emerald-full-look.webp", alt: "Emerald necklace, emerald rings and an emerald bracelet worn with a white top" }} preload className="py-12 md:py-16" frameClassName="">
           <p className="text-xs uppercase tracking-[0.3em] text-champagne">Bespoke</p>
           <h1 className="mt-5 font-display text-5xl leading-tight text-white sm:text-6xl">
             Designed around <em className="font-normal">your stone</em>
@@ -61,14 +62,20 @@ export default function BespokePage() {
           </p>
           <a
             href="#start"
-            className="mt-8 self-start bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground transition hover:bg-champagne"
+            className="mt-8 inline-block bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground transition hover:bg-champagne"
           >
             Start your design
           </a>
-        </div>
-        <div className="relative aspect-[4/3] md:aspect-auto">
-          <Image src="/images/hero/emerald-window.webp" alt="Emerald drop necklace and emerald toi et moi ring worn by a sunlit window" fill preload sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-        </div>
+          <ul className="mt-10 grid gap-6 border-t border-white/15 pt-8 sm:grid-cols-3">
+            {promise.map((p) => (
+              <li key={p.title}>
+                <span aria-hidden className="text-champagne">✦</span>
+                <h2 className="mt-2 font-display text-lg leading-snug text-white">{p.title}</h2>
+                <p className="mt-1 text-sm text-white/70">{p.body}</p>
+              </li>
+            ))}
+          </ul>
+        </SplitSection>
       </section>
 
       {/* What we create */}
@@ -114,23 +121,10 @@ export default function BespokePage() {
         </ol>
       </section>
 
-      {/* Promise */}
-      <section data-reveal className="mt-24 bg-foreground text-background">
-        <div className="mx-auto grid max-w-[1760px] gap-10 px-4 py-16 text-center sm:px-6 lg:px-10 md:grid-cols-3">
-          {promise.map((p) => (
-            <div key={p.title}>
-              <span aria-hidden className="text-champagne">✦</span>
-              <h3 className="mt-3 font-display text-2xl">{p.title}</h3>
-              <p className="mt-2 text-sm text-background/70">{p.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Form */}
       <section id="start" className="mx-auto grid max-w-[1760px] scroll-mt-32 gap-10 px-4 pt-24 sm:px-6 lg:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <div className="relative hidden aspect-[4/5] overflow-hidden bg-surface lg:block">
-          <Image src="/images/drive/ruby-ring-clutch.webp" alt="Ruby halo ring and diamond bracelet worn with a red clutch and white faux fur" fill sizes="35vw" className="object-cover" />
+          <Image src="/images/yara-site/custom-piece-coffee.webp" alt="Two friends over coffee wearing Yara rings and bracelets, with a Yara catalogue" fill sizes="35vw" className="object-cover" />
         </div>
         <div className="bg-surface p-6 sm:p-10">
           <p className={eyebrow}>Start a design</p>

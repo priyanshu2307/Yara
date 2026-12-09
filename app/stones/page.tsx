@@ -35,7 +35,7 @@ export default function StonesPage() {
         </nav>
       </section>
 
-      <div className="mx-auto mt-20 flex max-w-[1760px] flex-col gap-24 px-4 sm:px-6 lg:px-10">
+      <div className="mt-20 flex flex-col gap-24">
         {stones.map((s, i) => (
           <StoneFacts key={s.id} stone={s} reverse={i % 2 === 1} />
         ))}

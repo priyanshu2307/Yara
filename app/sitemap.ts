@@ -4,7 +4,7 @@ import { getActiveCategories, getActiveCuratedCollections } from "@/lib/catalog"
 import { SITE_URL } from "@/lib/url";
 
 const PAGES = [
-  "", "/shop", "/collections", "/stones", "/bespoke", "/wholesale", "/about", "/appointments", "/contact",
+  "", "/shop", "/collections", "/stones", "/bespoke", "/wholesale", "/about", "/appointments",
   "/size-guide", "/faq", "/care", "/delivery-returns", "/terms", "/privacy", "/cookies", "/accessibility",
 ];
 

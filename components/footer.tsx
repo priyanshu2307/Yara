@@ -32,7 +32,6 @@ function footerColumns(categories: typeof site.categories) {
       { href: "/faq", label: "FAQs" },
       { href: "/size-guide", label: "Size guide" },
       { href: "/care", label: "Care for your jewelry" },
-      { href: "/contact", label: "Contact us" },
     ],
   },
   {

@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { getCollections } from "@/lib/data";
 import { getActiveCategories, getActiveCuratedCollections } from "@/lib/catalog";
 import { site } from "@/lib/site";
+import { stones, stonesForCollection } from "@/lib/stones";
+import { SplitSection } from "@/components/split-section";
 
 export const metadata = { title: "Collections" };
 
@@ -43,12 +45,13 @@ async function ShopifyCollections() {
 export default async function CollectionsPage() {
   const [categories, curated] = await Promise.all([getActiveCategories(), getActiveCuratedCollections()]);
   const [feature, ...rest] = curated;
+  const featureStone = feature && stones.find((st) => st.id === (stonesForCollection[feature.handle] ?? [])[0]);
 
   return (
     <>
       {/* Intro */}
-      <section className="mx-auto grid max-w-[1760px] items-center gap-10 px-4 pt-12 sm:px-6 lg:px-10 md:grid-cols-2 md:gap-16 md:pt-16">
-        <div>
+      <section className="pt-12 md:pt-16">
+        <SplitSection image={site.collectionsHero} preload>
           <p className={eyebrow}>Collections</p>
           <h1 className="mt-5 font-display text-5xl leading-[1.05] sm:text-6xl">
             Chosen by the stone, <em className="font-normal">not the season</em>
@@ -68,63 +71,83 @@ export default async function CollectionsPage() {
               </Link>
             ))}
           </div>
-        </div>
-        <div className="relative aspect-[4/5] overflow-hidden bg-surface md:aspect-[5/6]">
-          <Image
-            src={site.collectionsHero.src}
-            alt={site.collectionsHero.alt}
-            fill
-            preload
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
+          {curated.length > 0 && (
+            <div className="mt-10 border-t border-line pt-8">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-muted">Our edits</p>
+              <ul className="mt-4 grid max-w-lg grid-cols-2 gap-x-6 gap-y-3">
+                {curated.map((c) => (
+                  <li key={c.handle}>
+                    <Link href={`/collections/${c.handle}`} className="font-display text-xl hover:text-accent">
+                      {c.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </SplitSection>
       </section>
 
       {/* Featured edit */}
       {feature && (
-      <section className="mx-auto mt-24 max-w-[1760px] px-4 sm:px-6 lg:px-10">
-        <Link
-          href={`/collections/${feature.handle}`}
-          className="group grid overflow-hidden bg-foreground text-background md:grid-cols-2"
-        >
-          <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[640px]">
-            <Image
-              src={feature.image}
-              alt={feature.alt}
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover transition duration-700 group-hover:scale-105"
-            />
-          </div>
-          <div className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-20">
-            <p className="text-xs uppercase tracking-[0.3em] text-background/60">Signature</p>
+        <section className="mt-24 bg-foreground text-background">
+          <SplitSection image={{ src: feature.image, alt: feature.alt }} imageRight={false} className="py-16" frameClassName="">
+            <p className="text-xs uppercase tracking-[0.3em] text-champagne">Signature</p>
             <h2 className="mt-5 font-display text-5xl">{feature.title}</h2>
-            <p className="mt-5 max-w-sm text-background/70">{feature.blurb}</p>
-            <span className="mt-8 text-xs uppercase tracking-[0.2em] underline underline-offset-8">
-              Explore {feature.title}
-            </span>
-          </div>
-        </Link>
-      </section>
+            <p className="mt-5 max-w-lg text-lg text-background/85">{feature.blurb}</p>
+            {featureStone && (
+              <>
+                <p className="mt-4 max-w-lg text-background/65">{featureStone.intro}</p>
+                <dl className="mt-8 grid max-w-lg grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-8">
+                  {featureStone.facts.slice(0, 4).map((f) => (
+                    <div key={f.label}>
+                      <dt className="text-[11px] uppercase tracking-[0.2em] text-champagne">{f.label}</dt>
+                      <dd className="mt-1">{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link
+                href={`/collections/${feature.handle}`}
+                className="inline-block bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground hover:bg-champagne"
+              >
+                Explore {feature.title}
+              </Link>
+              {featureStone && (
+                <Link
+                  href={`/stones#${featureStone.id}`}
+                  className="inline-block border border-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-white hover:bg-white hover:text-foreground"
+                >
+                  Stone guide
+                </Link>
+              )}
+            </div>
+          </SplitSection>
+        </section>
       )}
 
       {/* All edits */}
       <section className="mx-auto mt-24 max-w-[1760px] px-4 sm:px-6 lg:px-10">
         <h2 className="text-center font-display text-4xl">Explore by stone</h2>
-        <div className="mt-10 grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-10">
           {rest.map((c) => (
-            <Link key={c.handle} href={`/collections/${c.handle}`} className="group block">
+            <Link
+              key={c.handle}
+              href={`/collections/${c.handle}`}
+              className="group block w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.67rem)] lg:w-[calc(25%-0.75rem)]"
+            >
               <div className="relative aspect-[4/5] overflow-hidden bg-surface">
                 <Image
                   src={c.image}
                   alt={c.alt}
                   fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
               </div>
-              <h3 className="mt-4 font-display text-2xl">{c.title}</h3>
+              <h3 className="mt-4 font-display text-xl">{c.title}</h3>
               <p className="mt-1 text-sm text-muted">{c.blurb}</p>
             </Link>
           ))}

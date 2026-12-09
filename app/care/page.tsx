@@ -36,7 +36,7 @@ export default function CarePage() {
       <h2>Professional care</h2>
       <p>
         We&apos;re happy to inspect, clean and check the settings of any Yara piece.{" "}
-        <Link href="/contact">Contact us</Link> or <Link href="/appointments">book an appointment</Link>.
+        <Link href="/appointments">Get in touch or book an appointment</Link>.
       </p>
     </InfoPage>
   );

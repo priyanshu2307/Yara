@@ -1,3 +1,4 @@
+import { SplitSection } from "@/components/split-section";
 import Image from "next/image";
 import Link from "next/link";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -11,7 +12,7 @@ export const metadata = {
 };
 
 const shopId = process.env.NEXT_PUBLIC_SHOPIFY_SHOP_ID;
-const partnerLogin = shopId ? `https://shopify.com/${shopId}/account` : "/contact";
+const partnerLogin = shopId ? `https://shopify.com/${shopId}/account` : "/appointments";
 
 const eyebrow = "text-xs uppercase tracking-[0.3em] text-accent";
 
@@ -58,8 +59,8 @@ export default function WholesalePage() {
   return (
     <>
       {/* Banner: text on green beside the photo, so nothing covers the jewelry */}
-      <section className="grid bg-foreground md:min-h-[70svh] md:grid-cols-2">
-        <div className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-16">
+      <section className="bg-foreground">
+        <SplitSection image={{ src: "/images/yara-site/ring-trinity-emerald.webp", alt: "Trinity emerald and diamond halo ring in yellow gold" }} preload className="py-12 md:py-16" frameClassName="">
           <p className="text-xs uppercase tracking-[0.3em] text-champagne">Wholesale & partnerships</p>
           <h1 className="mt-5 font-display text-5xl leading-tight text-white sm:text-6xl">
             Fine jewelry for <em className="font-normal">stores & stories</em>
@@ -68,13 +69,24 @@ export default function WholesalePage() {
             We partner with boutiques, wholesale buyers and retailers across the US and worldwide,
             with direct-from-source pricing among the most competitive in the market.
           </p>
-          <a href="#partner" className="mt-8 self-start bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground transition hover:bg-champagne">
+          <a href="#partner" className="mt-8 inline-block bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground transition hover:bg-champagne">
             Become a partner
           </a>
-        </div>
-        <div className="relative aspect-[4/3] md:aspect-auto">
-          <Image src="/images/about/wholesale-emerald.webp" alt="Three-stone oval emerald ring with diamond halos in yellow gold" fill preload sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-        </div>
+          <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-white/15 pt-8">
+            {site.stats
+              .filter((st) => st.value)
+              .slice(0, 3)
+              .map((st) => (
+                <div key={st.label}>
+                  <dt className="sr-only">{st.label}</dt>
+                  <dd>
+                    <span className="block font-display text-2xl text-champagne sm:text-3xl">{st.value}</span>
+                    <span className="mt-1 block text-[11px] uppercase tracking-[0.2em] text-white/70">{st.label}</span>
+                  </dd>
+                </div>
+              ))}
+          </dl>
+        </SplitSection>
       </section>
 
       {/* Intro */}
@@ -102,24 +114,6 @@ export default function WholesalePage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Stats */}
-      <section data-reveal className="mt-24 bg-foreground text-background">
-        <dl className="mx-auto grid max-w-[1760px] gap-8 px-4 py-14 text-center sm:grid-cols-3 sm:px-6 lg:px-10">
-          {site.stats
-            .filter((st) => st.value)
-            .slice(0, 3)
-            .map((st) => (
-              <div key={st.label}>
-                <dt className="sr-only">{st.label}</dt>
-                <dd>
-                  <span className="block font-display text-4xl text-champagne">{st.value}</span>
-                  <span className="mt-1 block text-[11px] uppercase tracking-[0.2em] text-background/70">{st.label}</span>
-                </dd>
-              </div>
-            ))}
-        </dl>
       </section>
 
       {/* Who we work with + how it works */}
