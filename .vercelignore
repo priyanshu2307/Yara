@@ -1,3 +1,8 @@
 # Raw originals are not used by the site (optimized copies live in /public)
 YARA_assets
 .next
+
+# Not part of the site
+drive-import
+Meta_Ads_Dec2026
+.env*.local
