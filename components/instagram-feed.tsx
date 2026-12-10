@@ -30,7 +30,7 @@ export function InstagramFeed() {
         <ul
           className={`mx-auto mt-10 grid gap-1 sm:gap-2 ${
             reels.length === 4
-              ? "max-w-[1760px] grid-cols-2 md:grid-cols-4"
+              ? "max-w-[1760px] grid-cols-4"
               : reels.length === 5
                 ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
                 : "grid-cols-3 lg:grid-cols-6"
@@ -57,7 +57,7 @@ export function InstagramFeed() {
                     src={r.image!}
                     alt={r.label}
                     fill
-                    sizes="(min-width: 1024px) 17vw, 33vw"
+                    sizes="(min-width: 1024px) 17vw, 25vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
                 )}

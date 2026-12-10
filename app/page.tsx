@@ -210,7 +210,8 @@ export default async function HomePage() {
         <p className={`${eyebrow} text-center`}>At your service</p>
         <h2 className="mt-4 text-center font-display text-4xl">The Yara experience</h2>
         <Ornament className="mt-4" />
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
+        {/* Three across on every screen size, phones included. */}
+        <div className="mt-10 grid grid-cols-3 gap-2 sm:gap-4 md:gap-8">
           {site.services.map((s) => (
             <Link key={s.title} href={s.href} className="group block">
               <div className="relative aspect-[4/5] overflow-hidden bg-surface">
@@ -218,13 +219,13 @@ export default async function HomePage() {
                   src={s.image}
                   alt={s.alt}
                   fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
+                  sizes="33vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
               </div>
-              <h3 className="mt-5 font-display text-2xl">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted">{s.body}</p>
-              <span className="mt-4 inline-block text-xs uppercase tracking-[0.2em] underline underline-offset-8 group-hover:text-accent">
+              <h3 className="mt-3 font-display text-base leading-tight sm:mt-5 sm:text-2xl">{s.title}</h3>
+              <p className="mt-1 text-[11px] leading-snug text-muted sm:mt-2 sm:text-sm">{s.body}</p>
+              <span className="mt-2 inline-block text-[10px] uppercase tracking-[0.15em] underline underline-offset-4 group-hover:text-accent sm:mt-4 sm:text-xs sm:tracking-[0.2em] sm:underline-offset-8">
                 {s.cta}
               </span>
             </Link>

@@ -28,7 +28,7 @@ export function SketchToJewel({
   const { image, video: v } = media;
   return (
     <section data-reveal className="mt-28 bg-surface">
-      <div className="mx-auto grid max-w-[1760px] items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_auto] md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] lg:gap-16 lg:px-10 xl:gap-20">
+      <div className="mx-auto grid max-w-[1760px] items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] lg:gap-16 lg:px-10 xl:gap-20">
         <div className={`relative hidden overflow-hidden lg:block ${image.wholeImage ? "aspect-[3/4]" : "h-full min-h-[560px]"}`}>
           <Image src={image.src} alt={image.alt} fill quality={90} sizes="30vw" className="object-cover" />
         </div>
@@ -58,8 +58,17 @@ export function SketchToJewel({
             {cta.label}
           </Link>
         </div>
-        <div className="relative mx-auto aspect-[9/16] w-full max-w-[380px] overflow-hidden bg-background shadow-sm md:w-[340px] lg:w-[400px] lg:max-w-none">
+        <div className="relative mx-auto hidden aspect-[9/16] w-full overflow-hidden bg-background shadow-sm lg:block lg:w-[400px]">
           <AutoVideo src={v.src} poster={v.poster} label={v.label} className="absolute inset-0 h-full w-full object-cover" />
+        </div>
+        {/* Phones and tablets: the same photo and video, side by side as on the laptop. */}
+        <div className="grid grid-cols-2 gap-3 md:col-span-2 lg:hidden">
+          <div className="relative aspect-[3/4] overflow-hidden bg-background">
+            <Image src={image.src} alt={image.alt} fill quality={90} sizes="50vw" className="object-cover" />
+          </div>
+          <div className="relative aspect-[3/4] overflow-hidden bg-background">
+            <AutoVideo src={v.src} poster={v.poster} label={v.label} className="absolute inset-0 h-full w-full object-cover" />
+          </div>
         </div>
       </div>
     </section>
