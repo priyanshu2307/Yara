@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
 import { AutoVideo } from "./auto-video";
+import { InstagramEmbeds } from "./instagram-embeds";
 import { Ornament } from "./ornament";
 
 const InstagramGlyph = ({ size = 18 }: { size?: number }) => (
@@ -72,6 +73,8 @@ export function InstagramFeed() {
           ))}
         </ul>
       )}
+
+      <InstagramEmbeds urls={site.instagramEmbeds} />
 
       <div className="mt-10 text-center">
         <a

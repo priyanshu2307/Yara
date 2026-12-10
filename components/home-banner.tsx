@@ -36,8 +36,8 @@ export function HomeBanner({ panels }: { panels: BannerPanel[] }) {
           >
             {photos.map((p, n) => (
               <Image
-                // Re-mounting the incoming photo replays its slide-in.
-                key={n === cur ? `${p.src}#${step}` : p.src}
+                // Re-mounting the incoming photo replays its slide-in (a single photo just slides in once).
+                key={n === cur && photos.length > 1 ? `${p.src}#${step}` : p.src}
                 src={p.src}
                 alt={n === cur ? p.alt : ""}
                 aria-hidden={n !== cur}

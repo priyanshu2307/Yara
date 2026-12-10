@@ -86,52 +86,41 @@ export const site = {
       body: "See pieces in person in New York, or join us for a virtual viewing.",
       href: "/appointments",
       cta: "Book now",
-      image: img("yara-site/emerald-full-look"),
-      alt: "Emerald necklace, emerald rings and an emerald bracelet worn with a white top",
+      image: img("home/service-appointment"),
+      alt: "Diamond charm necklace worn with a white blazer and gold rings",
     },
     {
       title: "Bespoke",
       body: "Start with a stone you love and design a piece that is entirely yours.",
       href: "/bespoke",
       cta: "Start a design",
-      image: img("yara-site/custom-piece-coffee"),
-      alt: "Two friends over coffee wearing Yara rings and bracelets, with a Yara catalogue",
+      image: img("home/service-bespoke"),
+      alt: "Hands wearing emerald and gold rings against a sunlit window",
     },
     {
       title: "Client care",
       body: "Sizing, gifting, care and questions. Our team is here to help.",
       href: "/appointments",
       cta: "Get in touch",
-      image: img("yara-site/ruby-earring"),
-      alt: "Ruby and diamond cluster earring worn in warm light",
+      image: img("home/service-client-care"),
+      alt: "Diamond cuff bracelet and pavé ring worn with a white dress",
     },
   ],
 
   // Homepage banner (components/home-banner.tsx): one list per panel, left to right.
-  // Each panel cross-fades through its photos. Panels 3 and 4 show from tablet width up.
+  // A panel with several photos slides through them; a panel with one photo stays still.
+  // Layout from the Dec 2026 homepage design (Canva). Panels 3 and 4 show from tablet width up.
   banner: [
-    [
-      { src: img("yara-site/emerald-bracelet"), alt: "Emerald and diamond bracelet worn with a white top" },
-      { src: img("yara-site/ruby-bracelet"), alt: "Ruby and diamond bracelet on the wrist" },
-    ],
-    [
-      { src: img("yara-site/model-pearl-pendant"), alt: "Model wearing a pearl and gemstone pendant with diamond earrings" },
-      { src: img("yara-site/emerald-flower-earring"), alt: "Emerald and diamond flower earring worn in profile" },
-    ],
-    [
-      { src: img("yara-site/diamond-tennis-bracelet"), alt: "Diamond tennis bracelet on the wrist" },
-      { src: img("yara-site/pink-bracelet"), alt: "Pink sapphire and diamond bracelet worn with a white top" },
-    ],
-    [
-      { src: img("yara-site/emerald-drop-necklace-hands"), alt: "Emerald drop necklace worn with emerald rings" },
-      { src: img("yara-site/multi-gem-necklace"), alt: "Multi-gemstone necklace and ring worn with a white top" },
-    ],
+    [{ src: img("home/banner-emerald-pendant"), alt: "Emerald and diamond pendant on a gold chain, worn with a white shirt" }],
+    [{ src: img("home/banner-emerald-drop-earring"), alt: "Emerald and diamond drop earring worn in profile" }],
+    [{ src: img("home/banner-pearl-gem-pendant"), alt: "Pearl and gemstone drop pendant worn with a cream shirt" }],
+    [{ src: img("home/banner-diamond-cuff"), alt: "Diamond cuff bracelet and pavé ring worn with a white dress" }],
   ],
 
   categories: [
-    { title: "Rings", image: img("yara-site/rings-hand"), alt: "Emerald and diamond rings worn on the hand" },
+    { title: "Rings", image: img("home/category-rings"), alt: "Three emerald and diamond rings worn on the hand" },
     { title: "Necklaces", image: img("yara-site/necklace-emerald"), alt: "Emerald riviera necklace worn with a white shirt" },
-    { title: "Bracelets", image: img("yara-site/bracelets-tennis"), alt: "Diamond tennis bracelet on the wrist" },
+    { title: "Bracelets", image: img("home/category-bracelets"), alt: "Ruby and diamond tennis bracelet on the wrist" },
     { title: "Earrings", image: img("yara-site/earrings-rainbow"), alt: "Rainbow sapphire hoop earring worn in profile" },
   ],
 
@@ -245,13 +234,18 @@ export const site = {
   // "Behind the piece" section: sketch card, then the finished jewel (homepage + Bespoke).
   sketchImage: { src: img("yara-site/ring-emerald-rose-gold"), alt: "Three emeralds set in a rose gold bar ring" },
   sketchVideo: { ...video("sketch-to-jewel"), label: "Hand-drawn sketches of Yara rings, necklaces and bracelets shown beside the finished pieces being worn" },
+  // Homepage version of the same section (Bespoke keeps the sketch video above).
+  homeSketch: {
+    image: { src: img("home/sketch-our-craft-your-vision"), alt: "Sapphire and diamond ring, half photograph and half pencil sketch, captioned Our Craft and Your Vision", wholeImage: true },
+    video: { ...video("sapphire-ring-midtown"), label: "Sapphire and diamond ring worn on a hand high above a Midtown street" },
+  },
 
-  // "Inspired by the energy of New York" (homepage): the three photos shown together on
-  // yaranewyork.com. Top left, top right, then bottom right.
+  // "Inspired by the energy of New York" (homepage): one tall photo on the left,
+  // then two stacked on the right (top, bottom).
   editorial: [
-    { src: img("yara-site/diamond-pink-bracelet-stack"), alt: "Diamond and pink sapphire bracelets stacked on the wrist" },
-    { src: img("yara-site/emerald-cabochon-ring-stack"), alt: "Stacked cabochon emerald rings worn on the hand" },
-    { src: img("yara-site/diamond-earring-warm"), alt: "Emerald-cut diamond earring worn in warm light" },
+    { src: img("home/editorial-new-york-street"), alt: "Model in sunglasses on a New York street wearing a diamond bracelet and gemstone pendant" },
+    { src: img("home/editorial-flower-earring"), alt: "Amethyst and diamond flower earring" },
+    { src: img("home/editorial-ring"), alt: "Diamond and mother-of-pearl ring worn with a sheer polka-dot sleeve" },
   ],
 
   lifestyle: [
@@ -286,6 +280,15 @@ export const site = {
     { url: "https://www.instagram.com/reel/DgNYaeyq1Uz/?avpt=N3l5Y2RnZ2hjeTZx", label: "Sapphire and diamond halo bracelet on the wrist", image: img("drive/sapphire-halo-bracelet") },
     { url: "https://www.instagram.com/reel/De19DMpKvE-/?evlk=cTkzNnpxMTM3NmIy", label: "Emerald and diamond halo bracelet", video: { src: "/videos/tile-emerald-bracelet.mp4", poster: video("emerald-bracelet").poster } },
   ] as { url: string; label: string; video?: { src: string; poster: string }; image?: string }[],
+
+  // Instagram's own playable reel boxes, shown under the tiles above (Dec 2026 design).
+  // Paste a reel's link (from Instagram's "Copy link") to add one.
+  instagramEmbeds: [
+    "https://www.instagram.com/reel/De19DMpKvE-/",
+    "https://www.instagram.com/reel/DfFYWMSOL9N/",
+    "https://www.instagram.com/reel/DgNYaeyq1Uz/",
+    "https://www.instagram.com/reel/DfaaQ7FOCE7/",
+  ],
 
 
   about: {

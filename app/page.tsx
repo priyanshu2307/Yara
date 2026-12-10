@@ -153,20 +153,16 @@ export default async function HomePage() {
       {/* Signature collection: compact section with the three-photo collage from yaranewyork.com */}
       <section data-reveal className="mx-auto max-w-[1400px] px-4 pt-24 sm:px-6 lg:px-10">
         <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
-          <div className="grid grid-cols-12 gap-3">
+          {/* One tall photo on the left, two stacked on the right (Dec 2026 design). */}
+          <div className="grid aspect-[5/4] grid-cols-[1.6fr_1fr] grid-rows-2 gap-3 sm:gap-4">
             {site.editorial.map((ph, n) => (
-              <div
-                key={ph.src}
-                className={`relative overflow-hidden bg-surface ${
-                  n === 0 ? "col-span-7 aspect-[4/5]" : n === 1 ? "col-span-5 aspect-[5/6] self-end" : "col-span-7 col-start-6 aspect-square"
-                }`}
-              >
+              <div key={ph.src} className={`relative overflow-hidden bg-surface ${n === 0 ? "row-span-2" : ""}`}>
                 <Image
                   src={ph.src}
                   alt={ph.alt}
                   fill
                   quality={90}
-                  sizes={n === 1 ? "(min-width: 768px) 20vw, 40vw" : "(min-width: 768px) 28vw, 58vw"}
+                  sizes={n === 0 ? "(min-width: 768px) 30vw, 60vw" : "(min-width: 768px) 18vw, 38vw"}
                   className="object-cover"
                 />
               </div>
@@ -205,7 +201,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <SketchToJewel />
+      <SketchToJewel media={site.homeSketch} />
 
       <Reviews />
 
