@@ -110,7 +110,7 @@ export const site = {
   // Homepage banner (components/home-banner.tsx): one list per panel, left to right.
   // Each panel slides through its photos. The first photo of each is the Dec 2026 design (Canva);
   // the other two are the earlier banner photos. Keep all 12 different. Phones show the same
-  // four panels as a 2x2 grid.
+  // single row of four as laptops.
   banner: [
     [
       { src: img("home/banner-emerald-pendant"), alt: "Emerald and diamond pendant on a gold chain, worn with a white shirt" },

@@ -12,7 +12,7 @@ const STAGGER = 160; // ms between panels, so they move one after another
  * Homepage banner in the style of yaranewyork.com: portrait photos side by side, full width.
  * On load, and then every few seconds, each panel's next photo slides in over the last one,
  * panel by panel (a clean slide, no motion blur). Built from full-size photos so it stays sharp.
- * A 2x2 grid on phones, one row of four from tablet up. Respects "reduce motion".
+ * One row of four on every screen size, phones included. Respects "reduce motion".
  */
 export function HomeBanner({ panels }: { panels: BannerPanel[] }) {
   const [step, setStep] = useState(0);
@@ -24,7 +24,7 @@ export function HomeBanner({ panels }: { panels: BannerPanel[] }) {
   }, []);
 
   return (
-    <section aria-label="Yara New York" className="grid grid-cols-2 bg-foreground md:aspect-[12/5] md:grid-cols-4">
+    <section aria-label="Yara New York" className="grid aspect-[12/5] grid-cols-4 bg-foreground">
       <h1 className="sr-only">Yara New York: fine jewelry, made to be worn</h1>
       {panels.map((photos, col) => {
         const cur = step % photos.length;
@@ -32,7 +32,7 @@ export function HomeBanner({ panels }: { panels: BannerPanel[] }) {
         return (
           <div
             key={col}
-            className="relative aspect-[4/5] overflow-hidden md:aspect-auto"
+            className="relative overflow-hidden"
           >
             {photos.map((p, n) => (
               <Image
@@ -43,7 +43,7 @@ export function HomeBanner({ panels }: { panels: BannerPanel[] }) {
                 aria-hidden={n !== cur}
                 fill
                 quality={90}
-                sizes="(min-width: 768px) 25vw, 50vw"
+                sizes="25vw"
                 loading={step === 0 && n === 0 ? "eager" : undefined}
                 fetchPriority={step === 0 && n === 0 ? "high" : "auto"}
                 style={n === cur ? { animationDelay: `${col * STAGGER}ms` } : undefined}
