@@ -10,7 +10,7 @@ const STAGGER = 160; // ms between panels, so they move one after another
 
 /**
  * Homepage banner in the style of yaranewyork.com: portrait photos side by side, full width.
- * On load, and then every few seconds, each panel's next photo slides in over the last one,
+ * Every few seconds, each panel's next photo slides in over the last one,
  * panel by panel (a clean slide, no motion blur). Built from full-size photos so it stays sharp.
  * A 2x2 grid on phones, one row of four from tablet up. Respects "reduce motion".
  */
@@ -36,20 +36,18 @@ export function HomeBanner({ panels }: { panels: BannerPanel[] }) {
           >
             {photos.map((p, n) => (
               <Image
-                // Re-mounting the incoming photo replays its slide-in (a single photo just slides in once).
-                key={n === cur && photos.length > 1 ? `${p.src}#${step}` : p.src}
+                key={p.src}
                 src={p.src}
                 alt={n === cur ? p.alt : ""}
                 aria-hidden={n !== cur}
                 fill
                 quality={90}
                 sizes="(min-width: 768px) 25vw, 50vw"
-                loading={step === 0 && n === 0 ? "eager" : undefined}
-                fetchPriority={step === 0 && n === 0 ? "high" : "auto"}
-                style={n === cur ? { animationDelay: `${col * STAGGER}ms` } : undefined}
-                className={`object-cover ${
-                  n === cur ? "banner-slide z-10" : n === prev ? "z-0" : "invisible"
-                }`}
+                // Load every photo up front (first ones first), so each is ready before its turn.
+                loading="eager"
+                fetchPriority={n === 0 ? "high" : "low"}
+                style={n === cur ? { transitionDelay: `${col * STAGGER}ms` } : undefined}
+                className={`banner-photo object-cover ${n === cur ? "is-current" : n === prev ? "is-prev" : ""}`}
               />
             ))}
           </div>
