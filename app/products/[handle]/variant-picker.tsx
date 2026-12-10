@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { openCartDrawer } from "@/components/cart-drawer";
 import { addToCart } from "@/lib/cart-actions";
+import { trackPixel } from "@/lib/pixel";
 import type { ProductVariant } from "@/lib/types";
 
 type Option = { name: string; values: string[] };
@@ -11,10 +12,12 @@ type Option = { name: string; values: string[] };
 type Certification = { title: string; body: string };
 
 export function VariantPicker({
+  productTitle,
   options,
   variants,
   certification,
 }: {
+  productTitle: string;
   options: Option[];
   variants: ProductVariant[];
   certification?: Certification;
@@ -46,6 +49,7 @@ export function VariantPicker({
           return;
         }
         setAdded(true);
+        trackPixel("AddToCart", { id: variant.id, name: productTitle, price: variant.price });
         openCartDrawer();
         setTimeout(() => setAdded(false), 2000);
       } catch {

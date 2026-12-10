@@ -20,6 +20,7 @@ export default function PrivacyPage() {
         <li><strong>Newsletter:</strong> your email (and your birthday, if you choose to share it) when you subscribe.</li>
         <li><strong>Inquiries:</strong> what you send us by email, WhatsApp or our appointment, bespoke and wholesale forms.</li>
         <li><strong>Technical data:</strong> a small amount of information needed to run the site, such as the contents of your bag. See our <Link href="/cookies">Cookies Policy</Link>.</li>
+        <li><strong>Advertising data:</strong> the Meta Pixel records which pages and products you view and what you add to your bag, so we can measure and improve our ads on Facebook and Instagram. Meta processes this under its own privacy policy. See our <Link href="/cookies">Cookies Policy</Link>.</li>
       </ul>
 
       <h2>How we use it</h2>

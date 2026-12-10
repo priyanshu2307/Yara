@@ -8,6 +8,7 @@ const items = [
   { name: "cartId (cookie)", purpose: "Remembers your shopping bag between visits.", type: "Essential", lasts: "14 days" },
   { name: "yara:wishlist (browser storage)", purpose: "Keeps the pieces you've saved to your wishlist on this device.", type: "Functional", lasts: "Until you clear it" },
   { name: "yara:welcome-dismissed (browser storage)", purpose: "Stops the newsletter pop-up from showing again once closed.", type: "Functional", lasts: "Until you clear it" },
+  { name: "_fbp (Meta Pixel cookie)", purpose: "Set by Meta (Facebook/Instagram) to measure visits, product views and add-to-bag actions, and to show and measure our ads.", type: "Marketing", lasts: "90 days" },
   { name: "Shopify checkout cookies", purpose: "Set by Shopify on its secure checkout pages to process your order.", type: "Essential", lasts: "Set by Shopify" },
 ];
 
@@ -17,8 +18,9 @@ export default function CookiesPage() {
   return (
     <InfoPage eyebrow="Legal" title="Cookies Policy" updated={updated}>
       <p>
-        Cookies and similar browser storage are small pieces of data saved on your device. We use only
-        what the site needs to work: we do not use advertising or tracking cookies.
+        Cookies and similar browser storage are small pieces of data saved on your device. We use what
+        the site needs to work, plus the Meta Pixel, which helps us measure and improve our ads on
+        Facebook and Instagram.
       </p>
 
       <h2>What we use</h2>
@@ -51,8 +53,12 @@ export default function CookiesPage() {
         cookies, your bag and checkout may not work.
       </p>
       <p>
-        If we add analytics or marketing tools in future, we&apos;ll update this page and ask for your
-        consent where required.
+        To limit how Meta uses this data for ads, visit your{" "}
+        <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noreferrer">
+          Meta ad preferences
+        </a>
+        . Blocking third-party cookies or using a tracker blocker also stops the Meta Pixel. This does not
+        affect your bag or checkout.
       </p>
 
       <h2>Contact</h2>

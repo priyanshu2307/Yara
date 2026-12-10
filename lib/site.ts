@@ -55,7 +55,7 @@ export const site = {
   // Customer care & legal page settings. TODO: confirm with the business (and have legal pages reviewed).
   policy: {
     returnDays: 30, // return window for standard (non-custom) pieces
-    updated: "November 24, 2026",
+    updated: "December 11, 2026",
     legalName: "Yara New York", // matches the store name in Shopify
     governingState: "New York",
   },

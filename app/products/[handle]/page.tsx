@@ -8,6 +8,7 @@ import { TrustBar } from "@/components/trust-bar";
 import { WishlistButton } from "@/components/wishlist-button";
 import { ProductGallery } from "@/components/product-gallery";
 import { VariantPicker } from "./variant-picker";
+import { PixelViewContent } from "./pixel-view";
 
 async function ProductDetail({ params }: { params: PageProps<"/products/[handle]">["params"] }) {
   const { handle } = await params;
@@ -74,8 +75,10 @@ async function ProductDetail({ params }: { params: PageProps<"/products/[handle]
             See it worn on Instagram
           </a>
         )}
+        <PixelViewContent id={product.id} name={product.title} price={product.priceRange.minVariantPrice} />
         <div className="mt-8">
           <VariantPicker
+            productTitle={product.title}
             options={product.options}
             variants={product.variants.nodes}
             certification={{ title: site.certification.title, body: site.certification.body }}
