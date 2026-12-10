@@ -108,13 +108,30 @@ export const site = {
   ],
 
   // Homepage banner (components/home-banner.tsx): one list per panel, left to right.
-  // A panel with several photos slides through them; a panel with one photo stays still.
-  // Layout from the Dec 2026 homepage design (Canva). Panels 3 and 4 show from tablet width up.
+  // Each panel slides through its photos. The first photo of each is the Dec 2026 design (Canva);
+  // the other two are the earlier banner photos. Keep all 12 different. Phones show the same
+  // four panels as a 2x2 grid.
   banner: [
-    [{ src: img("home/banner-emerald-pendant"), alt: "Emerald and diamond pendant on a gold chain, worn with a white shirt" }],
-    [{ src: img("home/banner-emerald-drop-earring"), alt: "Emerald and diamond drop earring worn in profile" }],
-    [{ src: img("home/banner-pearl-gem-pendant"), alt: "Pearl and gemstone drop pendant worn with a cream shirt" }],
-    [{ src: img("home/banner-diamond-cuff"), alt: "Diamond cuff bracelet and pavé ring worn with a white dress" }],
+    [
+      { src: img("home/banner-emerald-pendant"), alt: "Emerald and diamond pendant on a gold chain, worn with a white shirt" },
+      { src: img("yara-site/emerald-bracelet"), alt: "Emerald and diamond bracelet worn with a white top" },
+      { src: img("yara-site/ruby-bracelet"), alt: "Ruby and diamond bracelet on the wrist" },
+    ],
+    [
+      { src: img("home/banner-emerald-drop-earring"), alt: "Emerald and diamond drop earring worn in profile" },
+      { src: img("yara-site/bracelets-two-wrists"), alt: "Emerald, sapphire and pink sapphire bracelets worn on two wrists" },
+      { src: img("yara-site/emerald-flower-earring"), alt: "Emerald and diamond flower earring worn in profile" },
+    ],
+    [
+      { src: img("home/banner-pearl-gem-pendant"), alt: "Pearl and gemstone drop pendant worn with a cream shirt" },
+      { src: img("yara-site/diamond-tennis-bracelet"), alt: "Diamond tennis bracelet on the wrist" },
+      { src: img("yara-site/pink-bracelet"), alt: "Pink sapphire and diamond bracelet worn with a white top" },
+    ],
+    [
+      { src: img("home/banner-diamond-cuff"), alt: "Diamond cuff bracelet and pavé ring worn with a white dress" },
+      { src: img("yara-site/emerald-drop-necklace-hands"), alt: "Emerald drop necklace worn with emerald rings" },
+      { src: img("yara-site/multi-gem-necklace"), alt: "Multi-gemstone necklace and ring worn with a white top" },
+    ],
   ],
 
   categories: [
