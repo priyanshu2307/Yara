@@ -57,7 +57,7 @@ export default async function HomePage() {
 
 
       {/* Categories */}
-      <section data-reveal className="mx-auto max-w-[1760px] px-4 pt-24 sm:px-6 lg:px-10">
+      <section data-reveal className="mx-auto max-w-[1760px] px-4 pt-14 sm:px-6 sm:pt-24 lg:px-10">
         <div className="text-center">
           <h2 className="font-display text-4xl">Shop by category</h2>
           <Ornament className="mt-4" />
@@ -93,7 +93,7 @@ export default async function HomePage() {
       </section>
 
       {/* New arrivals (Shopify) */}
-      <section data-reveal className="mx-auto max-w-[1760px] px-4 pt-24 sm:px-6 lg:px-10">
+      <section data-reveal className="mx-auto max-w-[1760px] px-4 pt-14 sm:px-6 sm:pt-24 lg:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-4xl">Latest arrivals</h2>
@@ -109,7 +109,7 @@ export default async function HomePage() {
       </section>
 
       {/* The Stone Edit */}
-      <section data-reveal className="mx-auto max-w-[1760px] px-4 pt-24 sm:px-6 lg:px-10">
+      <section data-reveal className="mx-auto max-w-[1760px] px-4 pt-14 sm:px-6 sm:pt-24 lg:px-10">
         <div className="text-center">
           <p className={eyebrow}>The Stone Edit</p>
           <h2 className="mt-4 font-display text-4xl">Shop by stone</h2>
@@ -151,7 +151,7 @@ export default async function HomePage() {
       </section>
 
       {/* Signature collection: compact section with the three-photo collage from yaranewyork.com */}
-      <section data-reveal className="mx-auto max-w-[1400px] px-4 pt-24 sm:px-6 lg:px-10">
+      <section data-reveal className="mx-auto max-w-[1400px] px-4 pt-14 sm:px-6 sm:pt-24 lg:px-10">
         <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
           {/* One tall photo on the left, two stacked on the right (Dec 2026 design). */}
           <div className="grid aspect-[5/4] grid-cols-[1.6fr_1fr] grid-rows-2 gap-3 sm:gap-4">
@@ -206,7 +206,7 @@ export default async function HomePage() {
       <Reviews />
 
       {/* Services */}
-      <section data-reveal className="mx-auto mt-28 max-w-[1760px] px-4 sm:px-6 lg:px-10">
+      <section data-reveal className="mx-auto mt-14 max-w-[1760px] px-4 sm:mt-28 sm:px-6 lg:px-10">
         <p className={`${eyebrow} text-center`}>At your service</p>
         <h2 className="mt-4 text-center font-display text-4xl">The Yara experience</h2>
         <Ornament className="mt-4" />
@@ -236,7 +236,7 @@ export default async function HomePage() {
       <InstagramFeed />
 
       {/* "Interested in working with us?": video + call to action, as on yaranewyork.com */}
-      <section data-reveal className="mx-auto mt-24 grid max-w-[1760px] md:grid-cols-3 md:px-6 lg:px-10">
+      <section data-reveal className="mx-auto mt-14 grid max-w-[1760px] sm:mt-24 md:grid-cols-3 md:px-6 lg:px-10">
         <div className="relative aspect-[9/16] max-h-[640px] w-full md:aspect-auto md:h-[525px] md:max-h-none">
           <AutoVideo
             src="/videos/working-with-us.mp4"

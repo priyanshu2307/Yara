@@ -27,8 +27,8 @@ export function SketchToJewel({
 }) {
   const { image, video: v } = media;
   return (
-    <section data-reveal className="mt-28 bg-surface">
-      <div className="mx-auto grid max-w-[1760px] items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] lg:gap-16 lg:px-10 xl:gap-20">
+    <section data-reveal className="mt-14 bg-surface sm:mt-28">
+      <div className="mx-auto grid max-w-[1760px] items-center gap-12 px-4 py-10 sm:px-6 sm:py-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] lg:gap-16 lg:px-10 xl:gap-20">
         <div className={`relative hidden overflow-hidden lg:block ${image.wholeImage ? "aspect-[3/4]" : "h-full min-h-[560px]"}`}>
           <Image src={image.src} alt={image.alt} fill quality={90} sizes="30vw" className="object-cover" />
         </div>

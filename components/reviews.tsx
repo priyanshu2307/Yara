@@ -13,7 +13,7 @@ export function Reviews() {
   const reviews = site.reviews;
   const hasReviews = reviews.length > 0;
   return (
-    <section data-reveal className="mt-28 bg-surface py-20">
+    <section data-reveal className="mt-14 bg-surface py-12 sm:mt-28 sm:py-20">
       <div className="mx-auto max-w-[1760px] px-4 sm:px-6 lg:px-10">
         <div className="text-center">
           <p className="text-xs uppercase tracking-[0.3em] text-accent">{hasReviews ? "What our clients say" : "Why clients choose Yara"}</p>

@@ -17,7 +17,7 @@ export function InstagramFeed() {
   const reels = site.instagramReels.filter((r) => r.video || r.image);
 
   return (
-    <section data-reveal className="mt-28">
+    <section data-reveal className="mt-14 sm:mt-28">
       <div className="mx-auto max-w-[1760px] px-4 text-center sm:px-6 lg:px-10">
         <p className="text-xs uppercase tracking-[0.3em] text-accent">Follow along</p>
         <a href={url} target="_blank" rel="noreferrer" className="mt-3 inline-block font-display text-4xl hover:text-accent">
