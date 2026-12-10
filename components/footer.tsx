@@ -50,7 +50,7 @@ export async function Footer() {
   const columns = footerColumns(await getActiveCategories());
   const { email, phone, address } = site.contact;
   return (
-    <footer className="mt-28">
+    <footer className="mt-14 sm:mt-28">
       <div className="border-y border-line">
         <TrustBar />
       </div>
@@ -70,25 +70,28 @@ export async function Footer() {
       </div>
 
       <div className="bg-champagne text-foreground">
-        <div className="mx-auto grid max-w-[1760px] gap-12 px-4 py-16 sm:px-6 lg:px-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
+        {/* Compact: newsletter, then the links as a table (2x2 on phones, one row of four from tablet up). */}
+        <div className="mx-auto grid max-w-[1760px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.2fr_3fr] lg:gap-12 lg:px-10 lg:py-12">
           <div className="max-w-sm">
-            <Image src="/logo-green.png" alt={site.name} width={525} height={212} className="h-12 w-auto" />
-            <p className="mt-6 font-display text-2xl">Join Yara</p>
-            <p className="mt-2 text-sm text-foreground/70">New pieces, private previews and events, first.</p>
-            <div className="mt-5">
+            <Image src="/logo-green.png" alt={site.name} width={525} height={212} className="h-10 w-auto" />
+            <p className="mt-4 font-display text-2xl">Join Yara</p>
+            <p className="mt-1 text-sm text-foreground/70">New pieces, private previews and events, first.</p>
+            <div className="mt-4">
               <Newsletter tone="light" />
             </div>
           </div>
-          {columns.map((c) => (
-            <div key={c.title} className="flex flex-col gap-2.5 text-sm">
-              <span className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-foreground/60">{c.title}</span>
-              {c.links.map((l) => (
-                <Link key={l.href} href={l.href} className="text-foreground/85 hover:text-foreground hover:underline">
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-          ))}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4">
+            {columns.map((c) => (
+              <div key={c.title} className="flex flex-col gap-1.5 text-[13px] sm:text-sm">
+                <span className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/60 sm:text-xs">{c.title}</span>
+                {c.links.map((l) => (
+                  <Link key={l.href} href={l.href} className="py-0.5 text-foreground/85 hover:text-foreground hover:underline">
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
         <div className="mx-auto grid max-w-[1760px] gap-3 border-t border-foreground/15 px-4 py-6 text-sm text-foreground/70 sm:px-6 lg:px-10 md:grid-cols-3">
           <p>{address.join(", ")} · by appointment only</p>
