@@ -75,8 +75,9 @@ export function WelcomePopup({ collectBirthday, image }: { collectBirthday: bool
           <CloseIcon />
         </button>
 
-        <div className="relative hidden min-h-[460px] md:block">
-          <Image src={image.src} alt={image.alt} fill sizes="384px" className="object-cover" />
+        {/* Photo on top on phones, on the left from tablet up. */}
+        <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[460px]">
+          <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 384px, 100vw" className="object-cover" />
         </div>
 
         <div className="flex flex-col justify-center bg-surface px-7 py-10 sm:px-10">
