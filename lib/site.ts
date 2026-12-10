@@ -275,20 +275,12 @@ export const site = {
   // @yaranewyork reels on the homepage. Each tile opens its reel on Instagram.
   // Each tile plays the local `video` (from /public/videos) on loop and links to the exact URL given.
   instagramReels: [
-    { url: "https://www.instagram.com/reel/Df98KyZulSj/?lqvp=bGlwZDFhOXIxdjlp", label: "Emerald rings stacked on a hand above Midtown", video: { src: "/videos/tile-emerald-midtown.mp4", poster: video("hero").poster } },
-    { url: "https://www.instagram.com/reel/DdjmBHeAirK/?jplx=YjI4Zm14ODZvZTVi", label: "Emerald riviera necklace", image: "/images/brand/emerald-necklace.webp" },
-    { url: "https://www.instagram.com/reel/DgNYaeyq1Uz/?avpt=N3l5Y2RnZ2hjeTZx", label: "Sapphire and diamond halo bracelet on the wrist", image: img("drive/sapphire-halo-bracelet") },
-    { url: "https://www.instagram.com/reel/De19DMpKvE-/?evlk=cTkzNnpxMTM3NmIy", label: "Emerald and diamond halo bracelet", video: { src: "/videos/tile-emerald-bracelet.mp4", poster: video("emerald-bracelet").poster } },
+    { url: "https://www.instagram.com/reel/DfFYWMSOL9N/", label: "Emerald rings stacked on a hand above Midtown", video: { src: "/videos/tile-emerald-midtown.mp4", poster: video("hero").poster } },
+    { url: "https://www.instagram.com/reel/DfaaQ7FOCE7/", label: "Emerald riviera necklace", image: "/images/brand/emerald-necklace.webp" },
+    { url: "https://www.instagram.com/reel/DgNYaeyq1Uz/", label: "Sapphire and diamond halo bracelet on the wrist", image: img("drive/sapphire-halo-bracelet") },
+    { url: "https://www.instagram.com/reel/De19DMpKvE-/", label: "Emerald and diamond halo bracelet", video: { src: "/videos/tile-emerald-bracelet.mp4", poster: video("emerald-bracelet").poster } },
   ] as { url: string; label: string; video?: { src: string; poster: string }; image?: string }[],
 
-  // Instagram's own playable reel boxes, shown under the tiles above (Dec 2026 design).
-  // Paste a reel's link (from Instagram's "Copy link") to add one.
-  instagramEmbeds: [
-    "https://www.instagram.com/reel/De19DMpKvE-/",
-    "https://www.instagram.com/reel/DfFYWMSOL9N/",
-    "https://www.instagram.com/reel/DgNYaeyq1Uz/",
-    "https://www.instagram.com/reel/DfaaQ7FOCE7/",
-  ],
 
 
   about: {
