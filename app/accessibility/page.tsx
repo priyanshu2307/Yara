@@ -9,14 +9,14 @@ export default function AccessibilityPage() {
   return (
     <InfoPage eyebrow="Legal" title="Accessibility Statement" updated={updated}>
       <p>
-        Yara New York wants everyone to be able to discover and shop our jewelry. We aim to meet the Web
-        Content Accessibility Guidelines (WCAG) 2.1, Level AA.
+        Yara New York wants everyone to be able to discover and shop our jewelry. We are working toward
+        the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA, as our standard.
       </p>
 
-      <h2>What we do</h2>
+      <h2>What we work to provide</h2>
       <ul>
         <li>Descriptive text for images and videos, and labels on buttons and form fields.</li>
-        <li>Full keyboard navigation, including menus, the shopping bag and pop-ups.</li>
+        <li>Keyboard navigation for menus, the shopping bag and pop-ups.</li>
         <li>Readable color contrast and text that can be enlarged.</li>
         <li>Animations and autoplaying video pause for visitors who turn on &ldquo;reduce motion&rdquo; in their device settings.</li>
       </ul>

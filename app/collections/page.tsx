@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { getCollections } from "@/lib/data";
 import { getActiveCategories, getActiveCuratedCollections } from "@/lib/catalog";
 import { site } from "@/lib/site";
-import { stones, stonesForCollection } from "@/lib/stones";
+import { birthstoneLabel, stones, stonesForCollection } from "@/lib/stones";
 import { SplitSection } from "@/components/split-section";
 
 export const metadata = { title: "Collections" };
@@ -80,6 +80,9 @@ export default async function CollectionsPage() {
                     <Link href={`/collections/${c.handle}`} className="font-display text-xl hover:text-accent">
                       {c.title}
                     </Link>
+                    {birthstoneLabel(c.handle) && (
+                      <span className="block text-[11px] uppercase tracking-[0.18em] text-muted">{birthstoneLabel(c.handle)}</span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -92,7 +95,7 @@ export default async function CollectionsPage() {
       {feature && (
         <section className="mt-24 bg-foreground text-background">
           <SplitSection image={{ src: feature.image, alt: feature.alt }} imageRight={false} className="py-16" frameClassName="">
-            <p className="text-xs uppercase tracking-[0.3em] text-champagne">Signature</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-champagne">{birthstoneLabel(feature.handle) || "Featured edit"}</p>
             <h2 className="mt-5 font-display text-5xl">{feature.title}</h2>
             <p className="mt-5 max-w-lg text-lg text-background/85">{feature.blurb}</p>
             {featureStone && (
@@ -148,6 +151,9 @@ export default async function CollectionsPage() {
                 />
               </div>
               <h3 className="mt-4 font-display text-xl">{c.title}</h3>
+              {birthstoneLabel(c.handle) && (
+                <p className="text-[11px] uppercase tracking-[0.18em] text-accent">{birthstoneLabel(c.handle)}</p>
+              )}
               <p className="mt-1 text-sm text-muted">{c.blurb}</p>
             </Link>
           ))}

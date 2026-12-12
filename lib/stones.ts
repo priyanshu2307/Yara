@@ -20,7 +20,7 @@ export const stones: Stone[] = [
     name: "Emerald",
     collection: "/collections/emeralds",
     image: "/images/yara-site/ring-trinity-emerald.webp",
-    tagline: "Our signature green",
+    tagline: "The green of spring",
     intro:
       "The green variety of beryl, prized for thousands of years. Almost every emerald carries tiny natural inclusions, known in the trade as its jardin, or garden. They are the stone's fingerprint, not a flaw.",
     facts: [
@@ -98,10 +98,10 @@ export const stones: Stone[] = [
     image: "/images/yara-site/stone-diamonds-bangle.webp",
     tagline: "Forever pieces",
     intro:
-      "Pure carbon and the hardest natural material on earth. Our diamonds come from Mumbai, India's diamond capital, chosen for fire and brilliance as much as for grade.",
+      "Pure carbon and the hardest natural material on earth. We buy our diamonds in the Mumbai market, India's diamond capital, through our own sourcing office, choosing them for fire and brilliance as much as for grade.",
     facts: [
       { label: "Grading", value: "Cut, color, clarity, carat: the 4Cs" },
-      { label: "Sourcing", value: "Mumbai, India" },
+      { label: "We buy in", value: "Mumbai, India" },
       { label: "Hardness", value: "10 on the Mohs scale" },
       { label: "Birthstone", value: "April" },
     ],
@@ -116,7 +116,17 @@ export const stones: Stone[] = [
 export const stonesForCollection: Record<string, string[]> = {
   emeralds: ["emerald"],
   rubies: ["ruby"],
-  "aquamarine-and-sapphire": ["sapphire", "aquamarine"],
+  "aquamarine-and-sapphire": ["aquamarine", "sapphire"],
   diamonds: ["diamond"],
   "toi-et-moi": ["emerald", "diamond"],
 };
+
+/** "May birthstone", "March & September birthstones", or "" for collections that aren't one stone family. */
+export function birthstoneLabel(handle: string): string {
+  if (handle === "toi-et-moi") return "";
+  const months = (stonesForCollection[handle] ?? [])
+    .map((id) => stones.find((st) => st.id === id)?.facts.find((f) => f.label === "Birthstone")?.value)
+    .filter(Boolean) as string[];
+  if (months.length === 0) return "";
+  return months.length === 1 ? `${months[0]} birthstone` : `${months.join(" & ")} birthstones`;
+}

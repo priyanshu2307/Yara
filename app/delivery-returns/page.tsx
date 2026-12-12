@@ -5,64 +5,122 @@ import { site } from "@/lib/site";
 export const metadata = { title: "Delivery & Returns" };
 
 export default function DeliveryReturnsPage() {
-  const { returnDays } = site.policy;
+  const { fullRefundDays, returnDays, restockingFee, refundDays, damageReportHours, processing, customLeadTime, updated } =
+    site.policy;
   const { email, phone } = site.contact;
+  const contact = (
+    <>
+      email <a href={`mailto:${email}`}>{email}</a>
+      {phone && (
+        <>
+          {" "}or call <a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>
+        </>
+      )}
+    </>
+  );
   return (
     <InfoPage
       eyebrow="Customer care"
       title="Delivery & Returns"
-      intro="Every Yara piece travels to you fully insured, overnight, at no cost to you."
+      updated={updated}
+      intro="Every Yara piece travels to you fully insured. Here is exactly how delivery, returns and exchanges work."
     >
+      <h2>Processing time</h2>
+      <p>
+        Ready-stock pieces are processed and shipped within <strong>{processing}</strong> of your order.
+        If you request a gemologist certification, please allow the full {processing}.
+      </p>
+      <p>
+        Custom and bespoke pieces are delivered in <strong>{customLeadTime}</strong> after your design is
+        confirmed. We&apos;ll keep you updated, and tell you straight away if anything changes your delivery date.
+      </p>
+
       <h2>Delivery</h2>
       <p>
-        <strong>Complimentary overnight FedEx insured delivery</strong> on every order. Your piece is
-        insured for its full value from our New York showroom until it is signed for at your door.
+        <strong>Complimentary overnight FedEx insured delivery</strong> on orders within the United
+        States. Your piece is insured for its full value until it is delivered.
       </p>
       <ul>
-        <li>Ready-stock pieces ship promptly from our New York showroom.</li>
-        <li>A signature is required on delivery for your security.</li>
         <li>You&apos;ll receive a FedEx tracking number by email as soon as your order ships.</li>
-        <li>Bespoke and made-to-order pieces ship once complete; we&apos;ll confirm timing with you directly.</li>
+        <li>
+          An <strong>adult signature is required</strong> on delivery. If no one is available, FedEx will
+          leave a notice and try again, or you can collect from a nearby FedEx location. Contact us if you
+          need to change the delivery address or date.
+        </li>
+        <li>Responsibility for the piece passes to you once it has been delivered and signed for.</li>
+        <li>
+          For high-value orders we may ask you to verify your identity or payment before we ship. If we
+          can&apos;t verify an order and cancel it, you&apos;ll receive a full refund.
+        </li>
       </ul>
 
       <h3>What arrives with your piece</h3>
       <ul>
-        <li>A complimentary gemologist certification card detailing the stones, carat weight and gold.</li>
-        <li>Our signature Yara presentation box, ready to give.</li>
+        <li>Our Yara presentation box, ready to give.</li>
+        <li>
+          Your gemologist certification, if you requested one. Certification is available on request; see{" "}
+          <Link href="/stones#certification">certification</Link>.
+        </li>
       </ul>
 
       <h3>International orders</h3>
       <p>
-        For delivery outside the United States, please <Link href="/appointments">contact us</Link> and we&apos;ll
-        confirm options, timing and any duties for your destination.
+        For delivery outside the United States, please <Link href="/appointments">contact us</Link> before
+        ordering. We&apos;ll confirm shipping options, timing, any duties and taxes, and how returns work for
+        your destination.
       </p>
 
-      <h2>Returns & exchanges</h2>
-      <p>
-        If your piece isn&apos;t quite right, you may return or exchange it within{" "}
-        <strong>{returnDays} days of delivery</strong>.
-      </p>
+      <h2>Returns</h2>
+      <p>Please contact us before sending anything back, so we can guide you through it.</p>
       <ul>
-        <li>Pieces must be unworn, in their original condition, with the certification card and packaging.</li>
-        <li>Bespoke, custom, engraved and resized pieces are made for you and can&apos;t be returned.</li>
-        <li>Returns are inspected by our team on arrival; refunds go back to your original payment method.</li>
+        <li>
+          <strong>Within {fullRefundDays} days of delivery:</strong> full refund.
+        </li>
+        <li>
+          <strong>From day {fullRefundDays + 1} to day {returnDays}:</strong> a {restockingFee} restocking fee applies.
+        </li>
+        <li>
+          <strong>After {returnDays} days:</strong> we&apos;re unable to accept returns.
+        </li>
+        <li>
+          Pieces must be unworn and undamaged, with all original packaging and certificates. Pieces that come
+          back worn, damaged or incomplete can&apos;t be refunded and will be returned to you.
+        </li>
+        <li>
+          Return postage and insurance are at your cost. Please ship fully insured with a signature
+          required; we can&apos;t accept responsibility for returns lost in transit.
+        </li>
+        <li>
+          Refunds are issued to your original payment method within {refundDays} business days of your return
+          arriving and passing inspection.
+        </li>
+        <li>
+          Custom, bespoke, engraved and resized pieces are made for you and are <strong>final sale</strong>.
+        </li>
       </ul>
 
-      <h3>How to start a return</h3>
+      <h3>Damaged or wrong item</h3>
       <p>
-        Email <a href={`mailto:${email}`}>{email}</a>
-        {phone && (
-          <>
-            {" "}or call <a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>
-          </>
-        )}{" "}
-        with your order number. We&apos;ll send you an insured FedEx return label and instructions.
+        If your piece arrives damaged, or isn&apos;t what you ordered, tell us within{" "}
+        <strong>{damageReportHours} hours of delivery</strong> with photos, and we&apos;ll put it right.
       </p>
+
+      <h3>Exchanges</h3>
+      <p>
+        You can exchange a ready-stock piece, including for a different size, within the same {returnDays}-day
+        window and on the same conditions as a return. We treat an exchange as a return and a new order: if
+        the new piece costs more, we&apos;ll charge the difference; if it costs less, we&apos;ll refund it.
+      </p>
+
+      <h3>How to start a return or exchange</h3>
+      <p>Please {contact} with your order number and we&apos;ll send you instructions.</p>
 
       <h2>Resizing</h2>
       <p>
-        Most rings can be resized by our workshop. Contact us before wearing your ring so we can advise
-        on the best option for your design. See our <Link href="/faq">FAQs</Link> for more.
+        Most rings can be resized. Please contact us before wearing your ring so we can advise on the best
+        option for your design. <strong>A resized piece becomes final sale</strong> and can&apos;t be returned,
+        so please check your size with our <Link href="/size-guide">Size Guide</Link> first. See our{" "}
+        <Link href="/faq">FAQs</Link> for more.
       </p>
     </InfoPage>
   );

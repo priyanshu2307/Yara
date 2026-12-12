@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata = {
   title: "Wholesale & Partnerships",
   description:
-    "Wholesale and retail partnerships with Yara New York: diamonds from Mumbai, color stones from Jaipur, direct-from-source pricing and private label options.",
+    "Wholesale and retail partnerships with Yara New York: wholesale traders going direct to market, with sourcing offices in Mumbai and Jaipur, our own factory, and private label. Start with a single custom piece.",
 };
 
 const shopId = process.env.NEXT_PUBLIC_SHOPIFY_SHOP_ID;
@@ -18,8 +18,8 @@ const eyebrow = "text-xs uppercase tracking-[0.3em] text-accent";
 
 const benefits = [
   {
-    title: "Direct-from-source pricing",
-    body: "Diamonds from Mumbai and color stones from Jaipur, with no middlemen in between. Pricing among the most competitive in the market.",
+    title: "Direct-to-market pricing",
+    body: "We are wholesale traders: our own offices buy in the Mumbai and Jaipur markets and our own factory makes every piece, with no middlemen in between. Pricing among the most competitive in the market.",
   },
   {
     title: "1,000+ designs in ready stock",
@@ -34,12 +34,12 @@ const benefits = [
     body: "Approved partners get a partner account: sign in to see wholesale pricing and order online.",
   },
   {
-    title: "Certified & insured",
-    body: "A complimentary gemologist certification card with every piece, and overnight FedEx insured delivery.",
+    title: "Start with a custom piece",
+    body: "No large first order needed. Begin with a single custom piece, delivered 4–6 weeks after the design is confirmed, and grow from there.",
   },
   {
-    title: "A team that knows retail",
-    body: "A dedicated contact who understands your business, your buyer and your goals.",
+    title: "Certified on request, insured",
+    body: "Gemologist certification on request, and overnight FedEx insured delivery. A dedicated contact who understands your business.",
   },
 ];
 
@@ -50,7 +50,7 @@ const partners = [
 ];
 
 const steps = [
-  { n: "01", title: "Connect", body: "Tell us about your store, your clients and what you're looking for." },
+  { n: "01", title: "Connect", body: "Tell us about your store, your clients and what you're looking for. Happy to start small, with a single custom piece." },
   { n: "02", title: "Curate", body: "Review our line sheets, visit our New York showroom, or join a video viewing." },
   { n: "03", title: "Order", body: "Once approved, sign in to your partner account to see wholesale pricing and order. We ship overnight by FedEx, fully insured." },
 ];
@@ -67,7 +67,7 @@ export default function WholesalePage() {
           </h1>
           <p className="mt-5 max-w-md text-white/85">
             We partner with boutiques, wholesale buyers and retailers across the US and worldwide,
-            with direct-from-source pricing among the most competitive in the market.
+            as wholesale traders going direct to market. Start small, with a single custom piece.
           </p>
           <a href="#partner" className="mt-8 inline-block bg-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-foreground transition hover:bg-champagne">
             Become a partner
@@ -91,14 +91,14 @@ export default function WholesalePage() {
 
       {/* Intro */}
       <section data-reveal className="mx-auto max-w-3xl px-4 pt-24 text-center sm:px-6 lg:px-10">
-        <p className={eyebrow}>Where New York meets India</p>
-        <h2 className="mt-4 font-display text-4xl leading-tight">Trust, earned at the source</h2>
+        <p className={eyebrow}>Wholesale traders, direct to market</p>
+        <h2 className="mt-4 font-display text-4xl leading-tight">Our own offices, our own factory</h2>
         <Ornament className="mt-4" />
         <p className="mt-6 text-muted">
-          Diamonds from Mumbai, India’s diamond capital. Color stones from Jaipur, one of the world’s most
-          storied gemstone markets. Fine gold craftsmanship guided by generations of expertise. All of it
-          brought together under one roof and designed for the global luxury market. One side tells us
-          what the luxury buyer wants; the other gives us direct access to the stones that deliver it.
+          We have sourcing offices in Mumbai, India’s diamond capital, and Jaipur, one of the world’s great
+          colored gemstone markets, buying directly in those markets. Our own factory makes every piece,
+          with fine gold craftsmanship guided by generations of expertise. Our New York showroom tells us
+          what the luxury buyer wants; our offices and factory give us direct access to deliver it.
         </p>
       </section>
 
@@ -196,7 +196,7 @@ export default function WholesalePage() {
                 { name: "type", label: "Business type", options: ["Boutique", "Wholesale buyer", "Retailer / chain", "Online store", "Private label", "Other"] },
                 { name: "location", label: "City & country" },
                 { name: "website", label: "Website or Instagram" },
-                { name: "interest", label: "Interested in", options: ["Ready stock", "Private label", "Both"] },
+                { name: "interest", label: "Interested in", options: ["A custom piece to start", "Ready stock", "Private label", "All of these"] },
                 { name: "details", label: "Tell us about your needs", textarea: true },
               ]}
             />

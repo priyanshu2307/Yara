@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getCart } from "@/lib/cart-actions";
 import { getActiveCategories, getActiveCuratedCollections } from "@/lib/catalog";
 import { site } from "@/lib/site";
+import { birthstoneLabel } from "@/lib/stones";
 import { AnnouncementBar } from "./announcement-bar";
 import { CartDrawer } from "./cart-drawer";
 import { SearchIcon, UserIcon } from "./icons";
@@ -31,7 +32,7 @@ function jewelryMenu(
     title: "Shop by stone",
     links: curated
       .filter((c) => c.handle !== "statement" && c.handle !== "toi-et-moi")
-      .map((c) => ({ href: `/collections/${c.handle}`, label: c.title })),
+      .map((c) => ({ href: `/collections/${c.handle}`, label: `${c.title} · ${birthstoneLabel(c.handle).replace(/ birthstones?$/, "")}` })),
   },
   {
     title: "Collections",

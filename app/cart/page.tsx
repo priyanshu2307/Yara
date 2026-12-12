@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getCart } from "@/lib/cart-actions";
 import { formatMoney } from "@/lib/shopify";
+import { site } from "@/lib/site";
 import { QuantityControl } from "./quantity-control";
 
 export const metadata = { title: "Bag" };
@@ -66,7 +67,7 @@ async function CartContents() {
           <span>Subtotal</span>
           <span>{formatMoney(cart.cost.subtotalAmount)}</span>
         </div>
-        <p className="mt-2 text-xs text-muted">Complimentary overnight FedEx insured delivery and gemologist certification card. Taxes calculated at checkout.</p>
+        <p className="mt-2 text-xs text-muted">Complimentary overnight FedEx insured delivery in the US. Ships in {site.policy.processing}. Certification available on request. Taxes calculated at checkout.</p>
         <a
           href={cart.checkoutUrl}
           className="mt-6 block bg-foreground px-6 py-3.5 text-center text-xs uppercase tracking-[0.2em] text-background hover:bg-accent"

@@ -14,13 +14,13 @@ export const site = {
   shortName: "Yara",
   tagline: "Fine jewelry, made to be worn.",
   description:
-    "Yara New York: emeralds, sapphires and diamonds set in gold. Fine jewelry for everyday and forever.",
+    "Yara New York: wholesale traders of diamonds and color stones, going direct to market. Luxury fine jewelry with a high finish and a knack for unique design.",
   instagram: { handle: "@yaranewyork", url: "https://www.instagram.com/yaranewyork" },
 
   // Rotating messages in the top bar.
   announcements: [
-    { text: "Complimentary overnight FedEx insured delivery on every order", href: "/shop" },
-    { text: "Complimentary gemologist certification card with every piece", href: "/stones#certification" },
+    { text: "Complimentary overnight FedEx insured delivery on US orders", href: "/delivery-returns" },
+    { text: "Gemologist certification available on request", href: "/stones#certification" },
     { text: "Book a private appointment in New York", href: "/appointments" },
     { text: "Bespoke pieces, designed around your stone", href: "/bespoke" },
   ],
@@ -53,9 +53,17 @@ export const site = {
   bookingUrl: "",
 
   // Customer care & legal page settings. TODO: confirm with the business (and have legal pages reviewed).
+  // Matches the terms printed on Yara's invoices (Dec 2026).
   policy: {
-    returnDays: 30, // return window for standard (non-custom) pieces
-    updated: "December 11, 2026",
+    fullRefundDays: 3, // full refund if returned within this many days of delivery
+    returnDays: 14, // no returns after this; between the two a restocking fee applies
+    restockingFee: "10%",
+    refundDays: 7, // business days to refund once the return arrives
+    damageReportHours: 48, // report damaged or wrong items within this window, with photos
+    processing: "3–5 business days", // ready-stock handling time before it ships (allow the full time with certification)
+    customLeadTime: "4–6 weeks", // custom/bespoke delivery after the design is confirmed
+    lateFee: "1.5% per month", // past-due invoiced balances
+    updated: "December 12, 2026", // fixed date: change by hand when a policy changes
     legalName: "Yara New York", // matches the store name in Shopify
     governingState: "New York",
   },
@@ -65,11 +73,11 @@ export const site = {
   // The section stays hidden while this list is empty.
   reviews: [] as { quote: string; name: string; role?: string; city?: string; stars?: number }[],
 
-  // Gemologist certification card: included free with every piece.
+  // Gemologist certification: available on request (not included automatically).
   certification: {
-    price: "Complimentary",
-    title: "Gemologist certification card",
-    body: "An independent gemologist examines your piece and issues a signed card detailing the stones, carat weight and gold.",
+    price: "On request",
+    title: "Gemologist certification",
+    body: "Ask for certification when you order and we'll arrange a gemologist's report detailing the stones, carat weight and gold. Please allow the full 3–5 business days of processing.",
   },
 
   // Stats band (homepage story section + About). Items with an empty `value` are hidden.
@@ -77,7 +85,7 @@ export const site = {
     { value: "Generations", label: "Of family craftsmanship" },
     { value: "1,000+", label: "Designs in ready stock" },
     { value: "1,000+", label: "Happy clients" },
-    { value: "Mumbai · Jaipur", label: "Stones sourced at origin" },
+    { value: "Mumbai · Jaipur", label: "Our own sourcing offices" },
   ],
 
   services: [
@@ -113,12 +121,12 @@ export const site = {
   // four panels as a 2x2 grid.
   banner: [
     [
-      { src: img("home/banner-emerald-pendant"), alt: "Emerald and diamond pendant on a gold chain, worn with a white shirt" },
+      { src: img("home/banner-flower-necklace"), alt: "Diamond flower pendant on a gold station necklace" },
       { src: img("yara-site/emerald-bracelet"), alt: "Emerald and diamond bracelet worn with a white top" },
       { src: img("yara-site/ruby-bracelet"), alt: "Ruby and diamond bracelet on the wrist" },
     ],
     [
-      { src: img("home/banner-emerald-drop-earring"), alt: "Emerald and diamond drop earring worn in profile" },
+      { src: img("home/banner-diamond-cuff"), alt: "Diamond cuff bracelet and pavé ring worn with a white dress" },
       { src: img("yara-site/bracelets-two-wrists"), alt: "Emerald, sapphire and pink sapphire bracelets worn on two wrists" },
       { src: img("yara-site/emerald-flower-earring"), alt: "Emerald and diamond flower earring worn in profile" },
     ],
@@ -128,7 +136,7 @@ export const site = {
       { src: img("yara-site/pink-bracelet"), alt: "Pink sapphire and diamond bracelet worn with a white top" },
     ],
     [
-      { src: img("home/banner-diamond-cuff"), alt: "Diamond cuff bracelet and pavé ring worn with a white dress" },
+      { src: img("home/banner-emerald-rings-river"), alt: "Emerald rings worn on crossed hands by the river" },
       { src: img("yara-site/emerald-drop-necklace-hands"), alt: "Emerald drop necklace worn with emerald rings" },
       { src: img("yara-site/multi-gem-necklace"), alt: "Multi-gemstone necklace and ring worn with a white top" },
     ],
@@ -142,7 +150,7 @@ export const site = {
   ],
 
   trust: [
-    { title: "Complimentary certification card", icon: "/icons/authenticity_certification.svg" },
+    { title: "Certification on request", icon: "/icons/authenticity_certification.svg" },
     { title: "Overnight FedEx insured delivery", icon: "/icons/free_secure_shipping.svg" },
     { title: "Easy returns & exchange", icon: "/icons/easy_returns_exchange.svg" },
     { title: "Secure payment", icon: "/icons/secure_payment.svg" },
@@ -176,7 +184,7 @@ export const site = {
       handle: "emeralds",
       video: video("emerald-bracelet"), // banner video on the collection page
       title: "Emeralds",
-      blurb: "Our signature stone: Colombian and Zambian emeralds set in yellow gold.",
+      blurb: "Colombian and Zambian emeralds set in yellow gold.",
       query: "emerald",
       image: img("yara-site/ring-trinity-emerald"),
       alt: "Trinity emerald and diamond halo ring in yellow gold",
@@ -260,9 +268,9 @@ export const site = {
   // "Inspired by the energy of New York" (homepage): one tall photo on the left,
   // then two stacked on the right (top, bottom).
   editorial: [
-    { src: img("home/editorial-new-york-street"), alt: "Model in sunglasses on a New York street wearing a diamond bracelet and gemstone pendant" },
-    { src: img("home/editorial-flower-earring"), alt: "Amethyst and diamond flower earring" },
-    { src: img("home/editorial-ring"), alt: "Diamond and mother-of-pearl ring worn with a sheer polka-dot sleeve" },
+    { src: img("home/editorial-rainbow-earring-necklace"), alt: "Rainbow sapphire hoop earring and tennis necklace worn in profile" },
+    { src: img("home/editorial-bracelet-stack"), alt: "Diamond and pink sapphire bracelets stacked on the wrist" },
+    { src: img("home/editorial-emerald-necklace"), alt: "Emerald riviera necklace worn with a white shirt" },
   ],
 
   lifestyle: [
@@ -291,11 +299,12 @@ export const site = {
 
   // @yaranewyork reels on the homepage. Each tile opens its reel on Instagram.
   // Each tile plays the local `video` (from /public/videos) on loop and links to the exact URL given.
+  // Same order as the Canva design; each tile plays its own reel and opens that post.
   instagramReels: [
-    { url: "https://www.instagram.com/reel/DfFYWMSOL9N/", label: "Emerald rings stacked on a hand above Midtown", video: { src: "/videos/tile-emerald-midtown.mp4", poster: video("hero").poster } },
-    { url: "https://www.instagram.com/reel/DfaaQ7FOCE7/", label: "Emerald riviera necklace", image: "/images/brand/emerald-necklace.webp" },
-    { url: "https://www.instagram.com/reel/DgNYaeyq1Uz/", label: "Sapphire and diamond halo bracelet on the wrist", image: img("drive/sapphire-halo-bracelet") },
-    { url: "https://www.instagram.com/reel/De19DMpKvE-/", label: "Emerald and diamond halo bracelet", video: { src: "/videos/tile-emerald-bracelet.mp4", poster: video("emerald-bracelet").poster } },
+    { url: "https://www.instagram.com/reel/De19DMpKvE-/", label: "Emerald and diamond halo bracelet", video: video("ig-emerald-bracelet-reel") },
+    { url: "https://www.instagram.com/reel/DfFYWMSOL9N/", label: "Up close with a few Yara favourites", video: video("ig-up-close-favourites") },
+    { url: "https://www.instagram.com/reel/DgNYaeyq1Uz/", label: "Sapphire and diamond bracelets beside pink flowers", video: video("ig-sapphire-bracelets-flowers") },
+    { url: "https://www.instagram.com/reel/DfaaQ7FOCE7/", label: "Emerald and diamond flower drop earrings", video: video("ig-emerald-earrings-reel") },
   ] as { url: string; label: string; video?: { src: string; poster: string }; image?: string }[],
 
 

@@ -44,22 +44,22 @@ export default function StonesPage() {
       <section id="certification" className="mx-auto mt-24 max-w-4xl scroll-mt-32 px-4 sm:px-6 lg:px-10">
         <div className="grid items-center gap-8 bg-foreground px-8 py-12 text-background sm:px-12 md:grid-cols-[1fr_auto]">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-champagne">Included with every piece</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-champagne">Available on request</p>
             <h2 className="mt-4 font-display text-3xl">{site.certification.title}</h2>
             <p className="mt-3 max-w-xl text-background/75">{site.certification.body}</p>
-            <p className="mt-3 text-sm text-background/60">No extra cost, no need to ask. It arrives with your piece.</p>
+            <p className="mt-3 text-sm text-background/60">Ask by email, phone or WhatsApp when you order, and we&apos;ll confirm the details.</p>
           </div>
           <p className="font-display text-4xl italic text-champagne">{site.certification.price}</p>
         </div>
         <p className="mt-6 text-center text-sm text-muted">
-          Every order ships with complimentary overnight FedEx insured delivery.
+          US orders ship within 3–5 business days with complimentary overnight FedEx insured delivery.
         </p>
       </section>
 
       <section className="mx-auto mt-24 max-w-3xl px-4 text-center sm:px-6 lg:px-10">
         <h2 className="font-display text-3xl">Looking for something specific?</h2>
         <p className="mt-4 text-muted">
-          We source stones to order, from a single emerald to a matched suite. Tell us what you have in mind.
+          Our offices in Mumbai and Jaipur find stones to order, from a single emerald to a matched suite. Tell us what you have in mind.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/bespoke" className="bg-foreground px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-background hover:bg-accent">

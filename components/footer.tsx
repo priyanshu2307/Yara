@@ -40,6 +40,7 @@ function footerColumns(categories: typeof site.categories) {
       { href: "/terms", label: "Terms & conditions" },
       { href: "/privacy", label: "Privacy policy" },
       { href: "/cookies", label: "Cookies policy" },
+      { href: "/privacy#advertising", label: "Do not sell or share my info" },
       { href: "/accessibility", label: "Accessibility" },
     ],
   },

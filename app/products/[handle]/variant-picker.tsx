@@ -93,13 +93,16 @@ export function VariantPicker({
           <p className="flex gap-2">
             <span aria-hidden className="text-gold">✦</span>
             <span>
-              <span className="font-semibold">Complimentary {certification.title.toLowerCase()}. </span>
+              <span className="font-semibold">{certification.title} on request. </span>
               <span className="text-muted">{certification.body}</span>
             </span>
           </p>
           <p className="flex gap-2">
             <span aria-hidden className="text-gold">✦</span>
-            <span className="font-semibold">Complimentary overnight FedEx insured delivery.</span>
+            <span>
+              <span className="font-semibold">Complimentary overnight FedEx insured delivery. </span>
+              <span className="text-muted">Ships in 3–5 business days.</span>
+            </span>
           </p>
           <p className="flex gap-2">
             <span aria-hidden className="text-gold">✦</span>

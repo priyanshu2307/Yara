@@ -3,9 +3,9 @@ import { Ornament } from "./ornament";
 
 // Shown until real reviews are added to `site.reviews`: true brand promises, not customer quotes.
 const PROMISES = [
-  { title: "Certified, every time", body: "Every piece arrives with a complimentary gemologist certification card detailing the stones, carat weight and gold." },
-  { title: "Delivered overnight, insured", body: "Complimentary overnight FedEx delivery, insured for the full value until it is signed for at your door." },
-  { title: "Sourced at origin", body: "Diamonds from Mumbai and color stones from Jaipur, chosen by eye by a family with generations in the trade." },
+  { title: "Direct to market", body: "We are wholesale traders. Our own sourcing offices buy in the diamond and gem markets of Mumbai and Jaipur, and our own factory makes every piece." },
+  { title: "Certified on request", body: "Ask for a gemologist certification with any piece, detailing the stones, carat weight and gold." },
+  { title: "Insured overnight delivery", body: "Ready-stock pieces ship within 3–5 business days by overnight FedEx, insured for their full value until signed for." },
 ];
 
 /** Client reviews when available; otherwise "Why clients choose Yara". */

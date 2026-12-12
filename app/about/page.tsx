@@ -7,9 +7,10 @@ export const metadata = { title: "About us" };
 
 // Copy from yaranewyork.com (home + about-us pages).
 const partnerPerks = [
-  "Diamonds sourced directly from Mumbai",
-  "Color stones from Jaipur’s finest markets, including sapphires, emeralds, rubies and beyond",
-  "Fine gold craftsmanship rooted in generational expertise",
+  "Wholesale traders going direct to market, with no middlemen",
+  "Our own sourcing offices in Mumbai for diamonds and in Jaipur for color stones, including sapphires, emeralds, rubies and beyond",
+  "Our own factory, with fine gold craftsmanship rooted in generational expertise",
+  "Start small: begin with a single custom piece",
   "Private label options for partners building their own line",
   "A team that understands your business, your buyer and your goals",
 ];
@@ -122,17 +123,18 @@ export default function AboutPage() {
       {/* Sourcing */}
       <section className="mt-24 bg-foreground text-background">
         <SplitSection image={tray} className="py-16" frameClassName="">
-            <p className="text-xs uppercase tracking-[0.3em] text-champagne">Earned at the source</p>
-            <h2 className="mt-5 font-display text-4xl leading-tight">Where New York meets India</h2>
+            <p className="text-xs uppercase tracking-[0.3em] text-champagne">Wholesale traders, direct to market</p>
+            <h2 className="mt-5 font-display text-4xl leading-tight">Sourcing offices in Mumbai &amp; Jaipur, and our own factory</h2>
             <p className="mt-5 text-background/75">
-              Diamonds from Mumbai, India’s diamond capital. Color stones from Jaipur, the Pink City and
-              one of the world’s most storied gemstone markets. Fine gold craftsmanship guided by
-              generations of expertise. All of it brought together under one roof and designed for the
-              global luxury market.
+              We don&apos;t buy through middlemen. Our sourcing office in Mumbai, India’s diamond capital,
+              buys in the diamond market there, and our office in Jaipur, the Pink City and one of the
+              world’s great colored gemstone markets, buys sapphires, emeralds, rubies and more. Our own
+              factory then turns those stones into finished jewelry, with gold craftsmanship guided by
+              generations of expertise.
             </p>
             <p className="mt-4 text-background/75">
-              We sit at the intersection of New York and India. One side tells us what the luxury buyer
-              wants. The other gives us direct, uncompromised access to the stones that deliver it.
+              Our New York showroom tells us what the luxury buyer wants. Our offices and factory give us
+              direct access to the stones, and the craft, to deliver it.
             </p>
             <p className="mt-6 font-display text-2xl italic text-champagne">
               Most brands cannot offer both. We are built on it.

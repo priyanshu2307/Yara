@@ -169,14 +169,14 @@ export default async function HomePage() {
             ))}
           </div>
           <div className="max-w-lg">
-            <p className={eyebrow}>Signature collection</p>
+            <p className={eyebrow}>Our collections</p>
             <h2 className="mt-4 font-display text-4xl leading-tight">
               Inspired by the energy of <em className="font-normal">New York</em>
             </h2>
             <p className="mt-5 text-muted">
-              Our collections bring together refined designs, exceptional diamonds, and rare color stones
-              crafted with precision and guided by generations of expertise. Each piece is created to
-              transcend trends and reflect lasting elegance.
+              Luxury with a high finish, and a knack for the unique design. Our collections bring together
+              exceptional diamonds and rare color stones, bought direct in the markets of Mumbai and Jaipur
+              and made in our own factory, guided by generations of expertise.
             </p>
             <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-line pt-6">
               {site.stats

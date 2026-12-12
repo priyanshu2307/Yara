@@ -33,14 +33,14 @@ const creations = [
 
 const steps = [
   { n: "01", title: "Consult", body: "Tell us what you have in mind: a stone, a sketch, a feeling. In New York or by video." },
-  { n: "02", title: "Choose the stone", body: "We source options from Mumbai and Jaipur and you choose by eye." },
+  { n: "02", title: "Choose the stone", body: "Our sourcing offices in Mumbai and Jaipur find options in the markets, and you choose by eye." },
   { n: "03", title: "Design", body: "Renderings of the setting, refined with you until every detail is right." },
-  { n: "04", title: "Craft & deliver", body: "Set by hand, then sent to you by overnight FedEx, fully insured." },
+  { n: "04", title: "Craft & deliver", body: "Made in our own factory and set by hand. Delivered 4–6 weeks after your design is confirmed, by overnight FedEx, fully insured." },
 ];
 
 const promise = [
-  { title: "Complimentary certification card", body: "A signed gemologist card with every piece." },
-  { title: "Overnight FedEx insured delivery", body: "Complimentary, wherever you are." },
+  { title: "4–6 weeks", body: "From confirmed design to delivery." },
+  { title: "Certification on request", body: "A gemologist's report for your piece." },
   { title: "Private appointments", body: "580 Fifth Avenue, New York, or by video." },
 ];
 

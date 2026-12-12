@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { InfoPage } from "@/components/info-page";
 import { site } from "@/lib/site";
 
@@ -53,7 +54,9 @@ export default function CookiesPage() {
         cookies, your bag and checkout may not work.
       </p>
       <p>
-        To limit how Meta uses this data for ads, visit your{" "}
+        You can turn the Meta Pixel off in this browser on our{" "}
+        <Link href="/privacy#advertising">Privacy Policy</Link> page, and it stays off automatically if your
+        browser sends a Global Privacy Control signal. To limit how Meta uses this data for ads, visit your{" "}
         <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noreferrer">
           Meta ad preferences
         </a>

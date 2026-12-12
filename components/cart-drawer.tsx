@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { QuantityControl } from "@/app/cart/quantity-control";
 import { formatMoney } from "@/lib/shopify";
+import { site } from "@/lib/site";
 import type { Cart } from "@/lib/types";
 import { BagIcon, CloseIcon } from "./icons";
 
@@ -71,7 +72,7 @@ export function CartDrawer({ cart }: { cart: Cart | null }) {
         </div>
 
         <p className="bg-surface px-6 py-3 text-center text-xs text-muted">
-          Complimentary overnight FedEx insured delivery and a gemologist certification card with every order.
+          Complimentary overnight FedEx insured delivery in the US. Ships in {site.policy.processing}; certification available on request.
         </p>
 
         {lines.length === 0 ? (
