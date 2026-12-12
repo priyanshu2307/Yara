@@ -40,6 +40,8 @@ export const PRODUCT_BY_HANDLE_QUERY = `
       handle
       description
       descriptionHtml
+      seo { title description }
+      vendor
       availableForSale
       priceRange { minVariantPrice { ${MONEY} } }
       featuredImage { ${IMAGE} }

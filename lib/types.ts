@@ -21,6 +21,9 @@ export type Product = {
   handle: string;
   description: string;
   descriptionHtml: string;
+  /** Shopify "Search engine listing" fields; empty when not filled in. */
+  seo?: { title: string | null; description: string | null };
+  vendor?: string;
   availableForSale: boolean;
   priceRange: { minVariantPrice: Money };
   featuredImage: Image | null;
