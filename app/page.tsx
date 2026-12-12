@@ -178,6 +178,10 @@ export default async function HomePage() {
               exceptional diamonds and rare color stones, bought direct in the markets of Mumbai and Jaipur
               and made in our own factory, guided by generations of expertise.
             </p>
+            <h3 className="mt-6 font-display text-2xl italic text-accent">Timeless designs, crafted to endure</h3>
+            <p className="mt-2 text-muted">
+              Each piece is created to transcend trends and reflect lasting elegance.
+            </p>
             <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-line pt-6">
               {site.stats
                 .filter((st) => st.value)
