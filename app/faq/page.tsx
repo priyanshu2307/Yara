@@ -11,9 +11,9 @@ export default function FaqPage() {
     {
       title: "Orders & delivery",
       items: [
-        { q: "How much is shipping?", a: "Nothing within the US. Orders ship with complimentary overnight FedEx insured delivery, and an adult signature is required." },
+        { q: "How much is shipping?", a: `Nothing within the US: orders ship with complimentary overnight FedEx insured delivery, and an adult signature is required. Orders over ${site.policy.freeWorldwideOver} also ship free worldwide.` },
         { q: "When will my order ship?", a: `Ready-stock pieces are processed and shipped within ${processing}, and you'll get a FedEx tracking number by email. If you request certification, please allow the full ${processing}. Custom pieces are delivered in ${customLeadTime} after the design is confirmed.` },
-        { q: "Do you ship internationally?", a: <>Please <Link href="/appointments">contact us</Link> and we&apos;ll confirm options and any duties for your country.</> },
+        { q: "Do you ship internationally?", a: <>Yes. Orders over {site.policy.freeWorldwideOver} ship free, fully insured, worldwide. For smaller international orders, please <Link href="/appointments">contact us</Link> and we&apos;ll confirm shipping options. Any import duties and taxes in your country are payable on delivery.</> },
         { q: "Is my order insured?", a: "Yes, fully insured from our New York showroom until it's signed for at your door." },
       ],
     },
@@ -21,7 +21,7 @@ export default function FaqPage() {
       title: "Our jewelry",
       items: [
         { q: "Are your stones natural?", a: "Yes. Our stones are natural and untreated unless a treatment is stated on the product page or your invoice. Some gems are traditionally treated (most emeralds, for example, are oiled), and we always disclose a treatment we know of. Our diamonds are conflict-free. Ask us about any stone and we'll share its details." },
-        { q: "Does my piece come with certification?", a: <>Certification is available <strong>on request</strong>. Ask when you order and we&apos;ll arrange a gemologist&apos;s report detailing the stones, carat weight and gold; please allow the full {processing} of processing. See <Link href="/stones#certification">certification</Link>.</> },
+        { q: "Does my piece come with certification?", a: <>Certification is available <strong>on request</strong>. Ask when you order and we&apos;ll arrange a GIA or GAL certificate detailing the stones, carat weight and gold; please allow the full {processing} of processing. See <Link href="/stones#certification">certification</Link>.</> },
         { q: "Where do your stones come from?", a: "We are wholesale traders who go direct to market. Our own sourcing offices buy diamonds in Mumbai and color stones in Jaipur, two of the world's great gem markets, and our own factory makes the jewelry." },
         { q: "What gold do you use?", a: "Gold karat and color are listed on each product page and on your invoice." },
         { q: "How do I learn more about each stone?", a: <>Visit <Link href="/stones">The Stone Guide</Link> for origins, hardness, birthstones and care.</> },

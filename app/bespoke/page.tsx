@@ -40,7 +40,7 @@ const steps = [
 
 const promise = [
   { title: "4–6 weeks", body: "From confirmed design to delivery." },
-  { title: "Certification on request", body: "A gemologist's report for your piece." },
+  { title: "Certification on request", body: "A GIA or GAL certificate for your piece." },
   { title: "Private appointments", body: "580 Fifth Avenue, New York, or by video." },
 ];
 

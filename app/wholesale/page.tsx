@@ -39,7 +39,7 @@ const benefits = [
   },
   {
     title: "Certified on request, insured",
-    body: "Gemologist certification on request, and overnight FedEx insured delivery. A dedicated contact who understands your business.",
+    body: "GIA or GAL certification on request, and overnight FedEx insured delivery. A dedicated contact who understands your business.",
   },
 ];
 

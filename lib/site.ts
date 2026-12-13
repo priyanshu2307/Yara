@@ -20,7 +20,8 @@ export const site = {
   // Rotating messages in the top bar.
   announcements: [
     { text: "Complimentary overnight FedEx insured delivery on US orders", href: "/delivery-returns" },
-    { text: "Gemologist certification available on request", href: "/stones#certification" },
+    { text: "Free worldwide shipping on orders over $2,000", href: "/delivery-returns" },
+    { text: "GIA and GAL certification available on request", href: "/stones#certification" },
     { text: "Book a private appointment in New York", href: "/appointments" },
     { text: "Bespoke pieces, designed around your stone", href: "/bespoke" },
   ],
@@ -61,6 +62,8 @@ export const site = {
     refundDays: 7, // business days to refund once the return arrives
     damageReportHours: 48, // report damaged or wrong items within this window, with photos
     processing: "3–5 business days", // ready-stock handling time before it ships (allow the full time with certification)
+    freeWorldwideOver: "$2,000", // orders above this ship free worldwide; below it, free shipping is US-only
+    certLabs: "GIA or GAL", // labs that issue our certificates
     customLeadTime: "4–6 weeks", // custom/bespoke delivery after the design is confirmed
     lateFee: "1.5% per month", // past-due invoiced balances
     updated: "December 12, 2026", // fixed date: change by hand when a policy changes
@@ -73,11 +76,11 @@ export const site = {
   // The section stays hidden while this list is empty.
   reviews: [] as { quote: string; name: string; role?: string; city?: string; stars?: number }[],
 
-  // Gemologist certification: available on request (not included automatically).
+  // Certification: available on request (not included automatically), issued by GIA or GAL.
   certification: {
     price: "On request",
-    title: "Gemologist certification",
-    body: "Ask for certification when you order and we'll arrange a gemologist's report detailing the stones, carat weight and gold. Please allow the full 3–5 business days of processing.",
+    title: "GIA & GAL certification",
+    body: "Ask for certification when you order and we'll arrange a GIA or GAL certificate detailing the stones, carat weight and gold. Please allow the full 3–5 business days of processing.",
   },
 
   // Stats band (homepage story section + About). Items with an empty `value` are hidden.
@@ -150,7 +153,7 @@ export const site = {
   ],
 
   trust: [
-    { title: "Certification on request", icon: "/icons/authenticity_certification.svg" },
+    { title: "GIA & GAL certification on request", icon: "/icons/authenticity_certification.svg" },
     { title: "Overnight FedEx insured delivery", icon: "/icons/free_secure_shipping.svg" },
     { title: "Easy returns & exchange", icon: "/icons/easy_returns_exchange.svg" },
     { title: "Secure payment", icon: "/icons/secure_payment.svg" },

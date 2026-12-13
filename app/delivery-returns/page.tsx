@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export const metadata = { title: "Delivery & Returns" };
 
 export default function DeliveryReturnsPage() {
-  const { fullRefundDays, returnDays, restockingFee, refundDays, damageReportHours, processing, customLeadTime, updated } =
+  const { fullRefundDays, returnDays, restockingFee, refundDays, damageReportHours, processing, customLeadTime, freeWorldwideOver, updated } =
     site.policy;
   const { email, phone } = site.contact;
   const contact = (
@@ -28,7 +28,7 @@ export default function DeliveryReturnsPage() {
       <h2>Processing time</h2>
       <p>
         Ready-stock pieces are processed and shipped within <strong>{processing}</strong> of your order.
-        If you request a gemologist certification, please allow the full {processing}.
+        If you request GIA or GAL certification, please allow the full {processing}.
       </p>
       <p>
         Custom and bespoke pieces are delivered in <strong>{customLeadTime}</strong> after your design is
@@ -38,7 +38,8 @@ export default function DeliveryReturnsPage() {
       <h2>Delivery</h2>
       <p>
         <strong>Complimentary overnight FedEx insured delivery</strong> on orders within the United
-        States. Your piece is insured for its full value until it is delivered.
+        States, and <strong>free insured shipping worldwide on orders over {freeWorldwideOver}</strong>. Your
+        piece is insured for its full value until it is delivered.
       </p>
       <ul>
         <li>You&apos;ll receive a FedEx tracking number by email as soon as your order ships.</li>
@@ -58,16 +59,17 @@ export default function DeliveryReturnsPage() {
       <ul>
         <li>Our Yara presentation box, ready to give.</li>
         <li>
-          Your gemologist certification, if you requested one. Certification is available on request; see{" "}
+          Your GIA or GAL certificate, if you requested one. Certification is available on request; see{" "}
           <Link href="/stones#certification">certification</Link>.
         </li>
       </ul>
 
       <h3>International orders</h3>
       <p>
-        For delivery outside the United States, please <Link href="/appointments">contact us</Link> before
-        ordering. We&apos;ll confirm shipping options, timing, any duties and taxes, and how returns work for
-        your destination.
+        Orders over <strong>{freeWorldwideOver}</strong> ship free worldwide. For smaller orders outside the
+        United States, please <Link href="/appointments">contact us</Link> before ordering. We&apos;ll confirm
+        shipping options, timing and how returns work for your destination. Import duties and taxes are set by
+        your country and are payable on delivery.
       </p>
 
       <h2>Returns</h2>

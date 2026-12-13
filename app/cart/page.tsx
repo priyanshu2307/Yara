@@ -67,7 +67,7 @@ async function CartContents() {
           <span>Subtotal</span>
           <span>{formatMoney(cart.cost.subtotalAmount)}</span>
         </div>
-        <p className="mt-2 text-xs text-muted">Complimentary overnight FedEx insured delivery in the US. Ships in {site.policy.processing}. Certification available on request. Taxes calculated at checkout.</p>
+        <p className="mt-2 text-xs text-muted">Complimentary overnight FedEx insured delivery in the US; free worldwide over {site.policy.freeWorldwideOver}. Ships in {site.policy.processing}. GIA or GAL certification on request. Taxes calculated at checkout.</p>
         <a
           href={cart.checkoutUrl}
           className="mt-6 block bg-foreground px-6 py-3.5 text-center text-xs uppercase tracking-[0.2em] text-background hover:bg-accent"

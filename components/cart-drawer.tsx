@@ -72,7 +72,7 @@ export function CartDrawer({ cart }: { cart: Cart | null }) {
         </div>
 
         <p className="bg-surface px-6 py-3 text-center text-xs text-muted">
-          Complimentary overnight FedEx insured delivery in the US. Ships in {site.policy.processing}; certification available on request.
+          Complimentary overnight FedEx insured delivery in the US; free worldwide over {site.policy.freeWorldwideOver}. Ships in {site.policy.processing}; GIA or GAL certification on request.
         </p>
 
         {lines.length === 0 ? (

@@ -19,7 +19,7 @@ export default function TermsPage() {
       <p>
         Our stones are natural and untreated unless stated on the product page or your invoice. Our
         diamonds are conflict-free. Gemological grading is an expert opinion and may vary between labs.
-        Gemologist certification is available on request.
+        GIA or GAL certification is available on request.
       </p>
 
       <h2>Products & pricing</h2>

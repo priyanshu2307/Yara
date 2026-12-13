@@ -4,7 +4,7 @@ import { Ornament } from "./ornament";
 // Shown until real reviews are added to `site.reviews`: true brand promises, not customer quotes.
 const PROMISES = [
   { title: "Direct to market", body: "We are wholesale traders. Our own sourcing offices buy in the diamond and gem markets of Mumbai and Jaipur, and our own factory makes every piece." },
-  { title: "Certified on request", body: "Ask for a gemologist certification with any piece, detailing the stones, carat weight and gold." },
+  { title: "Certified on request", body: "Ask for a GIA or GAL certificate with any piece, detailing the stones, carat weight and gold." },
   { title: "Insured overnight delivery", body: "Ready-stock pieces ship within 3–5 business days by overnight FedEx, insured for their full value until signed for." },
 ];
 
