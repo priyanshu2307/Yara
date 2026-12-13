@@ -2,30 +2,34 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatMoney } from "@/lib/shopify";
 import { getSpecs } from "@/lib/specs";
+import { listingPhotos } from "@/lib/product-photos";
 import type { ProductCard as Product } from "@/lib/types";
 import { WishlistButton } from "./wishlist-button";
 
 export function ProductCard({ product: p, sizes, badge }: { product: Product; sizes?: string; badge?: string }) {
   const { rows } = getSpecs(p.specs);
-  // Second photo (usually on-model) fades in on hover.
-  const alt = p.images?.nodes.find((img) => img.url !== p.featuredImage?.url);
+  // Cleaned-up listing photos (white square, piece centered) when we have them; else Shopify's.
+  const local = listingPhotos(p.handle);
+  const mainSrc = local ? local.main : p.featuredImage?.url;
+  // Second photo fades in on hover.
+  const altSrc = local ? local.hover : p.images?.nodes.find((img) => img.url !== p.featuredImage?.url)?.url;
   const imgSizes = sizes ?? "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw";
   return (
     <div className="relative">
       <Link href={`/products/${p.handle}`} className="group block">
         <div className="relative aspect-square overflow-hidden bg-surface">
-          {p.featuredImage && (
+          {mainSrc && (
             <Image
-              src={p.featuredImage.url}
-              alt={p.featuredImage.altText ?? p.title}
+              src={mainSrc}
+              alt={p.featuredImage?.altText ?? p.title}
               fill
               sizes={imgSizes}
               className="object-cover transition duration-700 group-hover:scale-105"
             />
           )}
-          {alt && (
+          {altSrc && (
             <Image
-              src={alt.url}
+              src={altSrc}
               alt=""
               fill
               sizes={imgSizes}
