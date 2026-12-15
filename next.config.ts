@@ -10,6 +10,28 @@ const nextConfig: NextConfig = {
     { source: "/contact", destination: "/appointments", permanent: true },
     // Aquamarine & Sapphire was split into two collections (Dec 2026).
     { source: "/collections/aquamarine-and-sapphire", destination: "/collections/sapphires", permanent: true },
+    // www.yaranewyork.com -> yaranewyork.com
+    { source: "/:path*", has: [{ type: "host", value: "www.yaranewyork.com" }], destination: "https://yaranewyork.com/:path*", permanent: true },
+    // Addresses from the old WordPress site, so Google results and old links still land somewhere useful.
+    ...[
+      ["/about-us", "/about"],
+      ["/rings", "/shop?category=Rings"],
+      ["/necklace", "/shop?category=Necklaces"],
+      ["/bracelets", "/shop?category=Bracelets"],
+      ["/earrings", "/shop?category=Earrings"],
+      ["/collection", "/collections"],
+      ["/product/:slug", "/shop"],
+      ["/my-account/:path*", "/"],
+      ["/checkout", "/cart"],
+      ["/refund-policy", "/delivery-returns"],
+      ["/return-and-refund-policy", "/delivery-returns"],
+      ["/return-refund-policy", "/delivery-returns"],
+      ["/shipping-policy", "/delivery-returns"],
+      ["/privacy-policy", "/privacy"],
+      ["/terms-conditions", "/terms"],
+      ["/feed", "/"],
+      ["/comments/feed", "/"],
+    ].map(([source, destination]) => ({ source, destination, permanent: true })),
   ],
   cacheComponents: true,
   partialPrefetching: true,
