@@ -43,7 +43,7 @@ for f in a[2...] {
   let name = URL(fileURLWithPath: f).deletingPathExtension().lastPathComponent
   let (b, w, h) = rgba(im); let white = borderIsWhite(b, w, h)
   var piece: CGImage; var mode: String; var shadow = false
-  if !force.contains(name), white, let bb = bboxNonWhite(b, w, h, 236), greyFraction(b, w, bb) < 0.35 { piece = im.cropping(to: bb)!; mode = "trim" }
+  if !force.contains(name), white, let bb = bboxNonWhite(b, w, h, UInt8(ProcessInfo.processInfo.environment["TRIM_THRESHOLD"] ?? "236") ?? 236), greyFraction(b, w, bb) < 0.35 { piece = im.cropping(to: bb)!; mode = "trim" }
   else if let c = cutout(im) { piece = c; mode = "cutout"; shadow = true }
   else { piece = im; mode = "pad" }
   b.deallocate()
