@@ -202,10 +202,20 @@ export const site = {
       alt: "Cabochon ruby ring with a diamond bar in yellow gold",
     },
     {
-      handle: "aquamarine-and-sapphire",
-      title: "Aquamarine & Sapphire",
-      blurb: "Every shade of blue, from sea-glass aquamarine to deep royal sapphire.",
-      query: "aquamarine OR sapphire",
+      handle: "sapphires",
+      video: video("sapphire-ring-midtown"), // banner video on the collection page
+      title: "Sapphires",
+      blurb: "Deep royal blues, plus pink, yellow and rainbow sapphires.",
+      query: "sapphire",
+      image: img("hero/sapphire-rings"),
+      alt: "Blue sapphire and diamond rings worn on the hand",
+    },
+    {
+      handle: "aquamarine",
+      video: video("product-aquamarine"), // banner video on the collection page
+      title: "Aquamarine",
+      blurb: "Clear, sea-glass blues with a crisp, glassy sparkle.",
+      query: "aquamarine",
       image: img("yara-site/stone-aquamarine-and-sapphire"),
       alt: "Trillion aquamarine ring with diamond swirl",
     },

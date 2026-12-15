@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Ornament } from "@/components/ornament";
 import { StoneFacts } from "@/components/stone-facts";
 import { site } from "@/lib/site";
-import { stones } from "@/lib/stones";
+import { birthstones, stones } from "@/lib/stones";
 
 export const metadata = {
   title: "The Stone Guide",
@@ -32,6 +32,9 @@ export default function StonesPage() {
               {s.name}
             </a>
           ))}
+          <a href="#birthstones" className="border border-line px-4 py-1.5 text-xs uppercase tracking-[0.15em] hover:border-foreground">
+            Birthstones
+          </a>
         </nav>
       </section>
 
@@ -40,6 +43,46 @@ export default function StonesPage() {
           <StoneFacts key={s.id} stone={s} reverse={i % 2 === 1} />
         ))}
       </div>
+
+      <section id="birthstones" className="mx-auto mt-24 max-w-[1200px] scroll-mt-32 px-4 sm:px-6 lg:px-10">
+        <div className="text-center">
+          <p className="text-xs uppercase tracking-[0.3em] text-accent">Birthstone chart</p>
+          <h2 className="mt-4 font-display text-4xl">A stone for every month</h2>
+          <p className="mx-auto mt-4 max-w-xl text-muted">
+            Find the birthstone for a birthday or anniversary. Months we carry link straight to the pieces; for the
+            rest, we can source the stone and make a piece to order.
+          </p>
+        </div>
+        <ol className="mt-12 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-4">
+          {birthstones.map((b) => {
+            const body = (
+              <>
+                <span aria-hidden className="h-9 w-9 shrink-0 rounded-full border border-black/10" style={{ backgroundColor: b.color }} />
+                <span className="min-w-0">
+                  <span className="block text-[11px] uppercase tracking-[0.2em] text-muted">{b.month}</span>
+                  <span className="mt-0.5 block font-display text-xl leading-tight">{b.stones}</span>
+                  <span className={`mt-1 block text-[11px] uppercase tracking-[0.16em] ${b.href ? "text-accent" : "text-muted"}`}>
+                    {b.href ? "Shop now →" : "Made to order"}
+                  </span>
+                </span>
+              </>
+            );
+            return (
+              <li key={b.month} className="bg-background">
+                {b.href ? (
+                  <Link href={b.href} className="flex h-full items-center gap-4 p-5 transition hover:bg-surface">
+                    {body}
+                  </Link>
+                ) : (
+                  <Link href="/bespoke" className="flex h-full items-center gap-4 p-5 transition hover:bg-surface">
+                    {body}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
 
       <section id="certification" className="mx-auto mt-24 max-w-4xl scroll-mt-32 px-4 sm:px-6 lg:px-10">
         <div className="grid items-center gap-8 bg-foreground px-8 py-12 text-background sm:px-12 md:grid-cols-[1fr_auto]">

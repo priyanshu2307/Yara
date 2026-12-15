@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 import { AutoVideo } from "@/components/auto-video";
 import { SplitSection } from "@/components/split-section";
 import { StoneFacts } from "@/components/stone-facts";
-import { birthstoneLabel, stones, stonesForCollection } from "@/lib/stones";
+import { stones, stonesForCollection } from "@/lib/stones";
 
 export async function generateMetadata({ params }: PageProps<"/collections/[handle]">) {
   const { handle } = await params;
@@ -41,14 +41,11 @@ async function CollectionView({ params }: { params: PageProps<"/collections/[han
       <Link href="/collections" className="text-xs uppercase tracking-[0.2em] text-muted hover:text-foreground">
         ← All collections
       </Link>
-      {birthstoneLabel(handle) && (
-        <p className="mt-6 text-xs uppercase tracking-[0.3em] text-accent">{birthstoneLabel(handle)}</p>
-      )}
-      <h1 className={`${birthstoneLabel(handle) ? "mt-3" : "mt-6"} font-display text-5xl leading-tight sm:text-6xl`}>{title}</h1>
+      <h1 className="mt-6 font-display text-5xl leading-tight sm:text-6xl">{title}</h1>
       {blurb && <p className="mt-5 max-w-md text-muted">{blurb}</p>}
       {mainStone && (
         <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-8">
-          {mainStone.facts.slice(0, 4).map((f) => (
+          {mainStone.facts.filter((f) => f.label !== "Birthstone").slice(0, 4).map((f) => (
             <div key={f.label}>
               <dt className="text-[11px] uppercase tracking-[0.2em] text-accent">{f.label}</dt>
               <dd className="mt-1 text-sm">{f.value}</dd>

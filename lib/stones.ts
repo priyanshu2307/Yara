@@ -56,7 +56,7 @@ export const stones: Stone[] = [
   {
     id: "sapphire",
     name: "Sapphire",
-    collection: "/collections/aquamarine-and-sapphire",
+    collection: "/collections/sapphires",
     image: "/images/yara-site/ring-rainbow-sapphire.webp",
     tagline: "Deep blue, worn every day",
     intro:
@@ -75,7 +75,7 @@ export const stones: Stone[] = [
   {
     id: "aquamarine",
     name: "Aquamarine",
-    collection: "/collections/aquamarine-and-sapphire",
+    collection: "/collections/aquamarine",
     image: "/images/yara-site/stone-aquamarine-and-sapphire.webp",
     tagline: "The color of the sea",
     intro:
@@ -116,17 +116,27 @@ export const stones: Stone[] = [
 export const stonesForCollection: Record<string, string[]> = {
   emeralds: ["emerald"],
   rubies: ["ruby"],
-  "aquamarine-and-sapphire": ["aquamarine", "sapphire"],
+  sapphires: ["sapphire"],
+  aquamarine: ["aquamarine"],
   diamonds: ["diamond"],
   "toi-et-moi": ["emerald", "diamond"],
 };
 
-/** "May birthstone", "March & September birthstones", or "" for collections that aren't one stone family. */
-export function birthstoneLabel(handle: string): string {
-  if (handle === "toi-et-moi") return "";
-  const months = (stonesForCollection[handle] ?? [])
-    .map((id) => stones.find((st) => st.id === id)?.facts.find((f) => f.label === "Birthstone")?.value)
-    .filter(Boolean) as string[];
-  if (months.length === 0) return "";
-  return months.length === 1 ? `${months[0]} birthstone` : `${months.join(" & ")} birthstones`;
-}
+/**
+ * Birthstone chart on /stones (modern list, American Gem Society). `href` links months we carry;
+ * months without one show the stone with a "made to order" note.
+ */
+export const birthstones: { month: string; stones: string; color: string; href?: string }[] = [
+  { month: "January", stones: "Garnet", color: "#7b1e2b" },
+  { month: "February", stones: "Amethyst", color: "#8e5ea2" },
+  { month: "March", stones: "Aquamarine", color: "#7fc8d6", href: "/collections/aquamarine" },
+  { month: "April", stones: "Diamond", color: "#dfe6ea", href: "/collections/diamonds" },
+  { month: "May", stones: "Emerald", color: "#1f7a4d", href: "/collections/emeralds" },
+  { month: "June", stones: "Pearl, Alexandrite", color: "#e9e1d3" },
+  { month: "July", stones: "Ruby", color: "#b3123a", href: "/collections/rubies" },
+  { month: "August", stones: "Peridot, Spinel", color: "#9bbd3a" },
+  { month: "September", stones: "Sapphire", color: "#1f3f99", href: "/collections/sapphires" },
+  { month: "October", stones: "Tourmaline, Opal", color: "#d77a9c", href: "/search?q=tourmaline" },
+  { month: "November", stones: "Topaz, Citrine", color: "#e0a03a" },
+  { month: "December", stones: "Tanzanite, Turquoise", color: "#4b4fa6", href: "/search?q=tanzanite" },
+];

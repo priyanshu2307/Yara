@@ -50,6 +50,10 @@ export default function AboutPage() {
           expression. A place where cultures, perspectives, and styles converge, New York inspires a
           way of creating that is both timeless and constantly evolving.
         </p>
+        <p className="mt-4 text-lg text-muted">
+          We make our own jewelry in our own factory, and we sell it two ways: direct to you, and wholesale to the
+          stores and partners who carry Yara.
+        </p>
       </section>
 
       {/* Founders */}
@@ -123,7 +127,7 @@ export default function AboutPage() {
       {/* Sourcing */}
       <section className="mt-24 bg-foreground text-background">
         <SplitSection image={tray} className="py-16" frameClassName="">
-            <p className="text-xs uppercase tracking-[0.3em] text-champagne">Wholesale traders, direct to market</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-champagne">Our own manufacturing · Direct to you and to the trade</p>
             <h2 className="mt-5 font-display text-4xl leading-tight">Sourcing offices in Mumbai &amp; Jaipur, and our own factory</h2>
             <p className="mt-5 text-background/75">
               We don&apos;t buy through middlemen. Our sourcing office in Mumbai, India’s diamond capital,
@@ -135,6 +139,11 @@ export default function AboutPage() {
             <p className="mt-4 text-background/75">
               Our New York showroom tells us what the luxury buyer wants. Our offices and factory give us
               direct access to the stones, and the craft, to deliver it.
+            </p>
+            <p className="mt-4 text-background/75">
+              Because we manufacture everything ourselves, we sell the same pieces two ways: direct to
+              consumers, here and at our New York office, and wholesale to jewelers, boutiques and retailers.
+              Either way, there is no middleman between our bench and you.
             </p>
             <p className="mt-6 font-display text-2xl italic text-champagne">
               Most brands cannot offer both. We are built on it.

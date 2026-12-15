@@ -136,9 +136,7 @@ export default async function HomePage() {
                   />
                 </div>
                 <h3 className="mt-3 text-center font-display text-xl">{st.name}</h3>
-                <p className="text-center text-[11px] uppercase tracking-[0.18em] text-muted">
-                  {st.facts.find((f) => f.label === "Birthstone")?.value} birthstone
-                </p>
+                <p className="text-center text-[11px] uppercase tracking-[0.18em] text-muted">{st.tagline}</p>
               </Link>
             </li>
           ))}
