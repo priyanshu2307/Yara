@@ -14,6 +14,7 @@ import { getProducts } from "@/lib/data";
 import { getActiveCategories, getActiveCuratedCollections } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import { stones } from "@/lib/stones";
+import { SITE_URL } from "@/lib/url";
 
 const eyebrow = "text-xs uppercase tracking-[0.3em] text-accent";
 
@@ -45,12 +46,30 @@ async function NewArrivals() {
   return <Carousel label="New arrivals">{cards}</Carousel>;
 }
 
+// Tells Google the site's name, logo and store details (search result name, logo and favicon).
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: site.name, alternateName: "Yara", url: `${SITE_URL}/` },
+  {
+    "@context": "https://schema.org",
+    "@type": "JewelryStore",
+    name: site.name,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/logo-square.png`,
+    image: `${SITE_URL}/logo-square.png`,
+    email: site.contact.email,
+    telephone: site.contact.phone,
+    address: { "@type": "PostalAddress", streetAddress: "580 5th Ave, Suite 802", addressLocality: "New York", addressRegion: "NY", postalCode: "10036", addressCountry: "US" },
+    sameAs: [site.instagram.url],
+  },
+];
+
 export default async function HomePage() {
   const [categories, curated] = await Promise.all([getActiveCategories(), getActiveCuratedCollections()]);
   const liveEdits = new Set(curated.map((c) => `/collections/${c.handle}`));
   const liveStones = stones.filter((st) => liveEdits.has(st.collection));
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       {/* Full-width photo banner, as on yaranewyork.com (photos in lib/site.ts → banner). */}
       <HomeBanner panels={site.banner} />
       <QuickPicks />
