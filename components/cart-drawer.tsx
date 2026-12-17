@@ -60,7 +60,7 @@ export function CartDrawer({ cart }: { cart: Cart | null }) {
         aria-label="Shopping bag"
         aria-hidden={!open}
         inert={!open}
-        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-background text-foreground normal-case tracking-normal shadow-xl transition-transform duration-300 ${
+        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col whitespace-normal bg-background text-foreground normal-case tracking-normal shadow-xl transition-transform duration-300 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -101,9 +101,9 @@ export function CartDrawer({ cart }: { cart: Cart | null }) {
                       />
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col justify-between gap-2">
+                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
                     <div className="flex justify-between gap-3">
-                      <div>
+                      <div className="min-w-0">
                         <Link href={`/products/${line.merchandise.product.handle}`} className="text-sm font-medium hover:underline">
                           {line.merchandise.product.title}
                         </Link>
@@ -111,7 +111,7 @@ export function CartDrawer({ cart }: { cart: Cart | null }) {
                           <p className="text-xs text-muted">{line.merchandise.title}</p>
                         )}
                       </div>
-                      <p className="text-sm">{formatMoney(line.cost.totalAmount)}</p>
+                      <p className="shrink-0 text-sm">{formatMoney(line.cost.totalAmount)}</p>
                     </div>
                     <QuantityControl lineId={line.id} quantity={line.quantity} maxQuantity={line.merchandise.quantityAvailable} />
                   </div>

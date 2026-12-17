@@ -22,6 +22,7 @@ export default function PrivacyPage() {
         <li><strong>Inquiries:</strong> what you send us by email, WhatsApp or our appointment, bespoke and wholesale forms.</li>
         <li><strong>Technical data:</strong> a small amount of information needed to run the site, such as the contents of your bag. See our <Link href="/cookies">Cookies Policy</Link>.</li>
         <li><strong>Advertising data:</strong> the Meta Pixel records which pages and products you view and what you add to your bag, and our Shopify store tells Meta about purchases, so we can measure and improve our ads on Facebook and Instagram. See <a href="#advertising">Advertising and your choices</a> and our <Link href="/cookies">Cookies Policy</Link>.</li>
+        <li><strong>Analytics data:</strong> Google Analytics and Microsoft Clarity record how visitors use the site (pages viewed, clicks, scrolling, device, approximate location and how you found us), so we can see what works and fix what doesn&apos;t. Clarity can replay anonymous sessions; it hides what you type into forms. We don&apos;t use this to identify you by name.</li>
       </ul>
 
       <h2>How we use it</h2>
@@ -47,6 +48,10 @@ export default function PrivacyPage() {
         <li>
           <strong>Advertising partners:</strong> Meta (Facebook and Instagram) receives the advertising data
           described above and uses it under its own privacy policy, including to show and measure ads.
+        </li>
+        <li>
+          <strong>Analytics providers:</strong> Google (Google Analytics) and Microsoft (Clarity) receive the
+          analytics data described above and use it under their own privacy policies.
         </li>
       </ul>
       <p>

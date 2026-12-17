@@ -66,7 +66,7 @@ export const site = {
     certLabs: "GIA or GAL", // labs that issue our certificates
     customLeadTime: "4–6 weeks", // custom/bespoke delivery after the design is confirmed
     lateFee: "1.5% per month", // past-due invoiced balances
-    updated: "December 12, 2026", // fixed date: change by hand when a policy changes
+    updated: "December 18, 2026", // fixed date: change by hand when a policy changes
     legalName: "Yara New York", // matches the store name in Shopify
     governingState: "New York",
   },

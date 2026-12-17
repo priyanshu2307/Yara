@@ -10,6 +10,8 @@ const items = [
   { name: "yara:wishlist (browser storage)", purpose: "Keeps the pieces you've saved to your wishlist on this device.", type: "Functional", lasts: "Until you clear it" },
   { name: "yara:welcome-dismissed (browser storage)", purpose: "Stops the newsletter pop-up from showing again once closed.", type: "Functional", lasts: "Until you clear it" },
   { name: "_fbp (Meta Pixel cookie)", purpose: "Set by Meta (Facebook/Instagram) to measure visits, product views and add-to-bag actions, and to show and measure our ads.", type: "Marketing", lasts: "90 days" },
+  { name: "_ga, _ga_* (Google Analytics)", purpose: "Set by Google to count visits and see how visitors use the site.", type: "Analytics", lasts: "Up to 2 years" },
+  { name: "_clck, _clsk (Microsoft Clarity)", purpose: "Set by Microsoft to group page views into a visit for anonymous session replays and heatmaps.", type: "Analytics", lasts: "Up to 1 year" },
   { name: "Shopify checkout cookies", purpose: "Set by Shopify on its secure checkout pages to process your order.", type: "Essential", lasts: "Set by Shopify" },
 ];
 
@@ -21,7 +23,7 @@ export default function CookiesPage() {
       <p>
         Cookies and similar browser storage are small pieces of data saved on your device. We use what
         the site needs to work, plus the Meta Pixel, which helps us measure and improve our ads on
-        Facebook and Instagram.
+        Facebook and Instagram, and Google Analytics and Microsoft Clarity, which show us how the site is used.
       </p>
 
       <h2>What we use</h2>
@@ -54,7 +56,7 @@ export default function CookiesPage() {
         cookies, your bag and checkout may not work.
       </p>
       <p>
-        You can turn the Meta Pixel off in this browser on our{" "}
+        You can turn the Meta Pixel, Google Analytics and Clarity off in this browser on our{" "}
         <Link href="/privacy#advertising">Privacy Policy</Link> page, and it stays off automatically if your
         browser sends a Global Privacy Control signal. To limit how Meta uses this data for ads, visit your{" "}
         <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noreferrer">

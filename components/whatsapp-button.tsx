@@ -45,7 +45,7 @@ export function WhatsAppButton() {
   return (
     <nav
       aria-label="Contact Yara"
-      className="fixed bottom-4 right-3 z-30 flex flex-col gap-2 md:bottom-auto md:right-0 md:top-1/2 md:-translate-y-1/2 md:gap-0 md:overflow-hidden md:rounded-l-lg md:shadow-lg"
+      className="fixed bottom-4 right-3 z-20 flex flex-col gap-2 md:bottom-auto md:right-0 md:top-1/2 md:-translate-y-1/2 md:gap-0 md:overflow-hidden md:rounded-l-lg md:shadow-lg"
     >
       {items.map((it) => (
         <a
