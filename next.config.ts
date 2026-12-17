@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    // Serve image files as-is. Vercel's Hobby plan caps image optimizations per
+    // month; once the cap is hit, every uncached size returns 402 and shows as a
+    // broken photo. Our files are already web-sized (product JPGs ~1200px/100KB).
+    unoptimized: true,
     // 90 is used for the large homepage photos (banner, categories, editorial).
     qualities: [75, 90],
     remotePatterns: [
